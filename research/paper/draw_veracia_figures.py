@@ -113,7 +113,7 @@ def main():
     figures.mkdir(exist_ok=True)
     pipeline(figures / "benchmark-pipeline.pdf")
     decision(figures / "router-decision.pdf")
-    policy_diffs(figures / "policy-comparison.pdf", PAPER.parent / "results/processed/supplementary.json")
+    policy_diffs(figures / "policy-comparison.pdf", PAPER.parent / "results/amended/supplementary.json")
 
 
 if __name__ == "__main__":
