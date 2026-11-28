@@ -1,0 +1,986 @@
+{
+  "full": {
+    "qwen3-1.7b": {
+      "rows": 13048,
+      "prediction_sha256": "0bb158b9c46bd1e37c8e6f8893c08b5bc412d5918b3cea5f7b65c759c0498008",
+      "metadata_sha256": "e6e065663f301472680c0e3ab349de4a74b88b2bb0ddef03c0f86647134f4d35",
+      "sessions": [
+        {
+          "model": "qwen3-1.7b",
+          "path": "D:/models/qwen3/Qwen3-1.7B-Q4_K_M.gguf",
+          "params_b": 1.7,
+          "rung": 0,
+          "gpu": {
+            "name": "NVIDIA GeForce RTX 5080",
+            "driver": "621.14",
+            "vram_total_mb": 16303.0
+          },
+          "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+          "started": "2026-11-27T17:06:18.658055+00:00",
+          "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+          "code_sha256": "ff8f310d92410199074e86729384be9f151021d0c473d5998418acf28b44364c",
+          "idle_w_before": 23.125999999999998,
+          "vram_mb_before_load": 1976.85546875,
+          "load_s": 4.56904459999987,
+          "vram_mb_after_load": 3795.953125,
+          "server_cmd": [
+            "D:/tools/llama.cpp/b12815/llama-server.exe",
+            "-m",
+            "D:/models/qwen3/Qwen3-1.7B-Q4_K_M.gguf",
+            "--port",
+            "8091",
+            "-c",
+            "4096",
+            "-ngl",
+            "999",
+            "--parallel",
+            "1",
+            "--no-webui"
+          ],
+          "finished": "2026-11-27T17:32:15.169877+00:00"
+        }
+      ]
+    },
+    "qwen3-4b": {
+      "rows": 13048,
+      "prediction_sha256": "5f579e49a356716b480f31661469fe94160b29fe7d2aac9dd4a3b76e10fcc86c",
+      "metadata_sha256": "33f9f13bf906937ed8ab9d66105164d78806d11470606e359b7310fa3b79b829",
+      "sessions": [
+        {
+          "model": "qwen3-4b",
+          "path": "D:/models/qwen3/Qwen3-4B-Q4_K_M.gguf",
+          "params_b": 4.0,
+          "rung": 1,
+          "gpu": {
+            "name": "NVIDIA GeForce RTX 5080",
+            "driver": "621.14",
+            "vram_total_mb": 16303.0
+          },
+          "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+          "started": "2026-11-27T17:54:31.474856+00:00",
+          "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+          "code_sha256": "a2b5971f57e5410330f64b5ce6d877a248c2ffbc914f16e0a1c87e4d33279967",
+          "rows_before": 0,
+          "memory_guard_sha256": "de061dd122e4ce1b743c901a706a111aa0b793dc9065f7b4ccb606d23571bf70",
+          "idle_w_before": 26.483300000000003,
+          "vram_mb_before_load": 2104.76953125,
+          "load_s": 2.6018833000016457,
+          "vram_mb_after_load": 5401.4921875,
+          "server_cmd": [
+            "D:/tools/llama.cpp/b12815/llama-server.exe",
+            "-m",
+            "D:/models/qwen3/Qwen3-4B-Q4_K_M.gguf",
+            "--port",
+            "8091",
+            "-c",
+            "4096",
+            "-ngl",
+            "999",
+            "--parallel",
+            "1",
+            "--no-webui"
+          ],
+          "finished": "2026-11-27T18:12:03.811022+00:00",
+          "status": "interrupted",
+          "rows_written": 6230
+        },
+        {
+          "model": "qwen3-4b",
+          "path": "D:/models/qwen3/Qwen3-4B-Q4_K_M.gguf",
+          "params_b": 4.0,
+          "rung": 1,
+          "gpu": {
+            "name": "NVIDIA GeForce RTX 5080",
+            "driver": "621.14",
+            "vram_total_mb": 16303.0
+          },
+          "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+          "started": "2026-11-27T18:19:14.240855+00:00",
+          "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+          "code_sha256": "e10d4bc9a8eef714d275de9f713bedd52b9dcbcce1efac30ae94cfb3146c4baa",
+          "rows_before": 6230,
+          "memory_guard_sha256": "e453bbedd3bfd2cc1f45bc6b678e3ca2358276cdf1b44a9332718ad716a511ee",
+          "idle_w_before": 21.900399999999998,
+          "vram_mb_before_load": 2097.3828125,
+          "memory_stop": "Insufficient launch headroom for qwen3-4b (target < 90%)",
+          "finished": "2026-11-27T18:19:24.339083+00:00",
+          "status": "blocked",
+          "rows_written": 0
+        },
+        {
+          "model": "qwen3-4b",
+          "path": "D:/models/qwen3/Qwen3-4B-Q4_K_M.gguf",
+          "params_b": 4.0,
+          "rung": 1,
+          "gpu": {
+            "name": "NVIDIA GeForce RTX 5080",
+            "driver": "621.14",
+            "vram_total_mb": 16303.0
+          },
+          "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+          "started": "2026-11-27T23:27:44.374477+00:00",
+          "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+          "code_sha256": "e10d4bc9a8eef714d275de9f713bedd52b9dcbcce1efac30ae94cfb3146c4baa",
+          "rows_before": 6230,
+          "memory_guard_sha256": "e453bbedd3bfd2cc1f45bc6b678e3ca2358276cdf1b44a9332718ad716a511ee",
+          "idle_w_before": 19.476,
+          "vram_mb_before_load": 1990.13671875,
+          "memory_stop": "Insufficient launch headroom for qwen3-4b (target < 90%)",
+          "finished": "2026-11-27T23:27:54.425673+00:00",
+          "status": "blocked",
+          "rows_written": 0
+        },
+        {
+          "model": "qwen3-4b",
+          "path": "D:/models/qwen3/Qwen3-4B-Q4_K_M.gguf",
+          "params_b": 4.0,
+          "rung": 1,
+          "gpu": {
+            "name": "NVIDIA GeForce RTX 5080",
+            "driver": "621.14",
+            "vram_total_mb": 16303.0
+          },
+          "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+          "started": "2026-11-27T23:28:54.991015+00:00",
+          "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+          "code_sha256": "e10d4bc9a8eef714d275de9f713bedd52b9dcbcce1efac30ae94cfb3146c4baa",
+          "rows_before": 6230,
+          "memory_guard_sha256": "e453bbedd3bfd2cc1f45bc6b678e3ca2358276cdf1b44a9332718ad716a511ee",
+          "idle_w_before": 19.0764,
+          "vram_mb_before_load": 1797.70703125,
+          "estimated_load_peak": {
+            "ram_percent": 85.95474437215417,
+            "vram_percent": 31.91620604959593
+          },
+          "load_s": 3.6200165999980527,
+          "vram_mb_after_load": 5092.8046875,
+          "server_cmd": [
+            "D:/tools/llama.cpp/b12815/llama-server.exe",
+            "-m",
+            "D:/models/qwen3/Qwen3-4B-Q4_K_M.gguf",
+            "--port",
+            "8091",
+            "-c",
+            "4096",
+            "-ngl",
+            "999",
+            "--parallel",
+            "1",
+            "--no-webui"
+          ],
+          "finished": "2026-11-27T23:48:06.646366+00:00",
+          "status": "completed",
+          "rows_written": 6818
+        }
+      ]
+    },
+    "qwen3-8b": {
+      "rows": 13048,
+      "prediction_sha256": "e8cacb546f74aba80facb443561d097a7da20b13dc40d078ccc760b8dbe8a41f",
+      "metadata_sha256": "35874a081ce8486fbb40df0faca191b57d5fcdddf97f442bc4682667d15c1616",
+      "sessions": [
+        {
+          "model": "qwen3-8b",
+          "path": "D:/models/qwen3/Qwen3-8B-Q4_K_M.gguf",
+          "params_b": 8.2,
+          "rung": 2,
+          "gpu": {
+            "name": "NVIDIA GeForce RTX 5080",
+            "driver": "621.14",
+            "vram_total_mb": 16303.0
+          },
+          "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+          "started": "2026-11-27T17:50:21.752238+00:00",
+          "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+          "code_sha256": "a2b5971f57e5410330f64b5ce6d877a248c2ffbc914f16e0a1c87e4d33279967",
+          "rows_before": 0,
+          "memory_guard_sha256": "de061dd122e4ce1b743c901a706a111aa0b793dc9065f7b4ccb606d23571bf70",
+          "idle_w_before": 24.0477,
+          "vram_mb_before_load": 1965.6953125,
+          "load_s": 4.591426000000865,
+          "vram_mb_after_load": 7361.04296875,
+          "server_cmd": [
+            "D:/tools/llama.cpp/b12815/llama-server.exe",
+            "-m",
+            "D:/models/qwen3/Qwen3-8B-Q4_K_M.gguf",
+            "--port",
+            "8091",
+            "-c",
+            "4096",
+            "-ngl",
+            "999",
+            "--parallel",
+            "1",
+            "--no-webui"
+          ],
+          "finished": "2026-11-27T17:54:13.279683+00:00",
+          "status": "interrupted",
+          "rows_written": 715
+        },
+        {
+          "model": "qwen3-8b",
+          "path": "D:/models/qwen3/Qwen3-8B-Q4_K_M.gguf",
+          "params_b": 8.2,
+          "rung": 2,
+          "gpu": {
+            "name": "NVIDIA GeForce RTX 5080",
+            "driver": "621.14",
+            "vram_total_mb": 16303.0
+          },
+          "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+          "started": "2026-11-28T00:02:39.088285+00:00",
+          "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+          "code_sha256": "e10d4bc9a8eef714d275de9f713bedd52b9dcbcce1efac30ae94cfb3146c4baa",
+          "rows_before": 715,
+          "memory_guard_sha256": "e453bbedd3bfd2cc1f45bc6b678e3ca2358276cdf1b44a9332718ad716a511ee",
+          "idle_w_before": 20.6269,
+          "vram_mb_before_load": 1514.40234375,
+          "estimated_load_peak": {
+            "ram_percent": 83.84451809879647,
+            "vram_percent": 44.98110976327689
+          },
+          "load_s": 4.08286290000251,
+          "vram_mb_after_load": 6912.1875,
+          "server_cmd": [
+            "D:/tools/llama.cpp/b12815/llama-server.exe",
+            "-m",
+            "D:/models/qwen3/Qwen3-8B-Q4_K_M.gguf",
+            "--port",
+            "8091",
+            "-c",
+            "4096",
+            "-ngl",
+            "999",
+            "--parallel",
+            "1",
+            "--no-webui"
+          ],
+          "finished": "2026-11-28T00:55:50.165933+00:00",
+          "status": "completed",
+          "rows_written": 12333
+        }
+      ]
+    },
+    "qwen3-14b": {
+      "rows": 13048,
+      "prediction_sha256": "62e2e9aa138d72d8c7ca3e4d5e879dcd6cfb4d56fde59f189759af3f1e8cc3f5",
+      "metadata_sha256": "0b5ba6df61590521a140204d4b3594f4d68737252c30af57f2753c77fff8a9f6",
+      "sessions": [
+        {
+          "model": "qwen3-14b",
+          "path": "D:/models/qwen3/Qwen3-14B-Q4_K_M.gguf",
+          "params_b": 14.8,
+          "rung": 3,
+          "gpu": {
+            "name": "NVIDIA GeForce RTX 5080",
+            "driver": "621.14",
+            "vram_total_mb": 16303.0
+          },
+          "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+          "started": "2026-11-27T17:50:01.068238+00:00",
+          "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+          "code_sha256": "a2b5971f57e5410330f64b5ce6d877a248c2ffbc914f16e0a1c87e4d33279967",
+          "rows_before": 2627,
+          "memory_guard_sha256": "de061dd122e4ce1b743c901a706a111aa0b793dc9065f7b4ccb606d23571bf70",
+          "idle_w_before": 24.776699999999998,
+          "vram_mb_before_load": 1955.9765625,
+          "finished": "2026-11-27T17:50:11.127386+00:00",
+          "status": "interrupted",
+          "rows_written": 0
+        },
+        {
+          "model": "qwen3-14b",
+          "path": "D:/models/qwen3/Qwen3-14B-Q4_K_M.gguf",
+          "params_b": 14.8,
+          "rung": 3,
+          "gpu": {
+            "name": "NVIDIA GeForce RTX 5080",
+            "driver": "621.14",
+            "vram_total_mb": 16303.0
+          },
+          "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+          "started": "2026-11-28T01:40:38.841557+00:00",
+          "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+          "code_sha256": "e10d4bc9a8eef714d275de9f713bedd52b9dcbcce1efac30ae94cfb3146c4baa",
+          "rows_before": 2627,
+          "memory_guard_sha256": "e453bbedd3bfd2cc1f45bc6b678e3ca2358276cdf1b44a9332718ad716a511ee",
+          "idle_w_before": 16.9195,
+          "vram_mb_before_load": 1508.39453125,
+          "memory_stop": "Insufficient launch headroom for qwen3-14b (target < 90%)",
+          "finished": "2026-11-28T01:40:48.889658+00:00",
+          "status": "blocked",
+          "rows_written": 0
+        },
+        {
+          "model": "qwen3-14b",
+          "path": "D:/models/qwen3/Qwen3-14B-Q4_K_M.gguf",
+          "params_b": 14.8,
+          "rung": 3,
+          "gpu": {
+            "name": "NVIDIA GeForce RTX 5080",
+            "driver": "621.14",
+            "vram_total_mb": 16303.0
+          },
+          "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+          "started": "2026-11-28T04:42:00.626009+00:00",
+          "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+          "code_sha256": "e10d4bc9a8eef714d275de9f713bedd52b9dcbcce1efac30ae94cfb3146c4baa",
+          "rows_before": 2627,
+          "memory_guard_sha256": "e453bbedd3bfd2cc1f45bc6b678e3ca2358276cdf1b44a9332718ad716a511ee",
+          "idle_w_before": 23.581899999999997,
+          "vram_mb_before_load": 866.31640625,
+          "estimated_load_peak": {
+            "ram_percent": 88.25550842611108,
+            "vram_percent": 64.2523278343614
+          },
+          "load_s": 8.186081899999408,
+          "vram_mb_after_load": 10085.7890625,
+          "server_cmd": [
+            "D:/tools/llama.cpp/b12815/llama-server.exe",
+            "-m",
+            "D:/models/qwen3/Qwen3-14B-Q4_K_M.gguf",
+            "--port",
+            "8091",
+            "-c",
+            "4096",
+            "-ngl",
+            "999",
+            "--parallel",
+            "1",
+            "--no-webui"
+          ],
+          "finished": "2026-11-28T05:41:13.472363+00:00",
+          "status": "completed",
+          "rows_written": 10421
+        }
+      ],
+      "legacy_checkpoint": {
+        "model": "qwen3-14b",
+        "rows": 2627,
+        "sha256": "3a41b76281837af9278126df4471557c1b5535b09979cc7898462dd0077efb2f",
+        "status": "legacy_interrupted_without_metadata",
+        "idle_metadata_available": false,
+        "runtime_monitor": "memory-legacy.csv"
+      }
+    }
+  },
+  "repeats": [
+    {
+      "qwen3-1.7b": {
+        "rows": 201,
+        "prediction_sha256": "bbeaf1bd2bab7d7c61190a44569070b73f6aca2e468bb45e3660460ea5f3a571",
+        "metadata_sha256": "0e76b561fdf5daffec0482e68268a62aac0662c472b7cecd464f8cd77956040f",
+        "sessions": [
+          {
+            "model": "qwen3-1.7b",
+            "path": "D:/models/qwen3/Qwen3-1.7B-Q4_K_M.gguf",
+            "params_b": 1.7,
+            "rung": 0,
+            "gpu": {
+              "name": "NVIDIA GeForce RTX 5080",
+              "driver": "621.14",
+              "vram_total_mb": 16303.0
+            },
+            "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+            "started": "2026-11-27T18:12:46.741627+00:00",
+            "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+            "code_sha256": "e10d4bc9a8eef714d275de9f713bedd52b9dcbcce1efac30ae94cfb3146c4baa",
+            "rows_before": 0,
+            "memory_guard_sha256": "e453bbedd3bfd2cc1f45bc6b678e3ca2358276cdf1b44a9332718ad716a511ee",
+            "idle_w_before": 20.8793,
+            "vram_mb_before_load": 2136.0078125,
+            "memory_stop": "Insufficient launch headroom for qwen3-1.7b (target < 90%)",
+            "finished": "2026-11-27T18:12:56.824920+00:00",
+            "status": "blocked",
+            "rows_written": 0
+          },
+          {
+            "model": "qwen3-1.7b",
+            "path": "D:/models/qwen3/Qwen3-1.7B-Q4_K_M.gguf",
+            "params_b": 1.7,
+            "rung": 0,
+            "gpu": {
+              "name": "NVIDIA GeForce RTX 5080",
+              "driver": "621.14",
+              "vram_total_mb": 16303.0
+            },
+            "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+            "started": "2026-11-27T18:13:48.426640+00:00",
+            "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+            "code_sha256": "e10d4bc9a8eef714d275de9f713bedd52b9dcbcce1efac30ae94cfb3146c4baa",
+            "rows_before": 0,
+            "memory_guard_sha256": "e453bbedd3bfd2cc1f45bc6b678e3ca2358276cdf1b44a9332718ad716a511ee",
+            "idle_w_before": 21.240199999999998,
+            "vram_mb_before_load": 2142.9453125,
+            "estimated_load_peak": {
+              "ram_percent": 88.702170975773,
+              "vram_percent": 26.92740341567455
+            },
+            "load_s": 1.565228899999056,
+            "vram_mb_after_load": 3956.04296875,
+            "server_cmd": [
+              "D:/tools/llama.cpp/b12815/llama-server.exe",
+              "-m",
+              "D:/models/qwen3/Qwen3-1.7B-Q4_K_M.gguf",
+              "--port",
+              "8091",
+              "-c",
+              "4096",
+              "-ngl",
+              "999",
+              "--parallel",
+              "1",
+              "--no-webui"
+            ],
+            "finished": "2026-11-27T18:15:23.812241+00:00",
+            "status": "completed",
+            "rows_written": 201
+          }
+        ]
+      },
+      "qwen3-4b": {
+        "rows": 201,
+        "prediction_sha256": "e323d682df55fd4083ec0a10b0e9700c204b5788ac42d047e52828d766f931b4",
+        "metadata_sha256": "565398e65a6b0a29c1de4d3c64ffdfb65795964da320a66e85b2d26b0f33b0fa",
+        "sessions": [
+          {
+            "model": "qwen3-4b",
+            "path": "D:/models/qwen3/Qwen3-4B-Q4_K_M.gguf",
+            "params_b": 4.0,
+            "rung": 1,
+            "gpu": {
+              "name": "NVIDIA GeForce RTX 5080",
+              "driver": "621.14",
+              "vram_total_mb": 16303.0
+            },
+            "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+            "started": "2026-11-28T00:56:01.002967+00:00",
+            "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+            "code_sha256": "e10d4bc9a8eef714d275de9f713bedd52b9dcbcce1efac30ae94cfb3146c4baa",
+            "rows_before": 0,
+            "memory_guard_sha256": "e453bbedd3bfd2cc1f45bc6b678e3ca2358276cdf1b44a9332718ad716a511ee",
+            "idle_w_before": 20.3013,
+            "vram_mb_before_load": 1506.39453125,
+            "estimated_load_peak": {
+              "ram_percent": 74.0223687738487,
+              "vram_percent": 30.129341668807122
+            },
+            "load_s": 2.066312900002231,
+            "vram_mb_after_load": 4801.4921875,
+            "server_cmd": [
+              "D:/tools/llama.cpp/b12815/llama-server.exe",
+              "-m",
+              "D:/models/qwen3/Qwen3-4B-Q4_K_M.gguf",
+              "--port",
+              "8091",
+              "-c",
+              "4096",
+              "-ngl",
+              "999",
+              "--parallel",
+              "1",
+              "--no-webui"
+            ],
+            "finished": "2026-11-28T00:58:12.589251+00:00",
+            "status": "completed",
+            "rows_written": 201
+          }
+        ]
+      },
+      "qwen3-8b": {
+        "rows": 201,
+        "prediction_sha256": "a2f54b72308795b7b12d8f8975f663d029955dd95ae68c30d12b4792550e579b",
+        "metadata_sha256": "407a87b1430f724a1b171cd0207809f0e1a712fae920eaa48a4241a4fe28273a",
+        "sessions": [
+          {
+            "model": "qwen3-8b",
+            "path": "D:/models/qwen3/Qwen3-8B-Q4_K_M.gguf",
+            "params_b": 8.2,
+            "rung": 2,
+            "gpu": {
+              "name": "NVIDIA GeForce RTX 5080",
+              "driver": "621.14",
+              "vram_total_mb": 16303.0
+            },
+            "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+            "started": "2026-11-28T00:58:22.592975+00:00",
+            "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+            "code_sha256": "e10d4bc9a8eef714d275de9f713bedd52b9dcbcce1efac30ae94cfb3146c4baa",
+            "rows_before": 0,
+            "memory_guard_sha256": "e453bbedd3bfd2cc1f45bc6b678e3ca2358276cdf1b44a9332718ad716a511ee",
+            "idle_w_before": 19.9788,
+            "vram_mb_before_load": 1506.39453125,
+            "estimated_load_peak": {
+              "ram_percent": 81.7067620935076,
+              "vram_percent": 44.931991119469004
+            },
+            "load_s": 2.5742671999978484,
+            "vram_mb_after_load": 6909.4921875,
+            "server_cmd": [
+              "D:/tools/llama.cpp/b12815/llama-server.exe",
+              "-m",
+              "D:/models/qwen3/Qwen3-8B-Q4_K_M.gguf",
+              "--port",
+              "8091",
+              "-c",
+              "4096",
+              "-ngl",
+              "999",
+              "--parallel",
+              "1",
+              "--no-webui"
+            ],
+            "finished": "2026-11-28T01:01:42.011695+00:00",
+            "status": "completed",
+            "rows_written": 201
+          }
+        ]
+      },
+      "qwen3-14b": {
+        "rows": 201,
+        "prediction_sha256": "0667d5b65a251689d6309f9497427cead87f0c01bcb5e57bea7eec3fd875b43d",
+        "metadata_sha256": "7cbb1b6ed03e59ce7723fc108de695eeffdd6bff80d44eab7212ebf6c6ee61ad",
+        "sessions": [
+          {
+            "model": "qwen3-14b",
+            "path": "D:/models/qwen3/Qwen3-14B-Q4_K_M.gguf",
+            "params_b": 14.8,
+            "rung": 3,
+            "gpu": {
+              "name": "NVIDIA GeForce RTX 5080",
+              "driver": "621.14",
+              "vram_total_mb": 16303.0
+            },
+            "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+            "started": "2026-11-28T05:41:54.369101+00:00",
+            "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+            "code_sha256": "e10d4bc9a8eef714d275de9f713bedd52b9dcbcce1efac30ae94cfb3146c4baa",
+            "rows_before": 0,
+            "memory_guard_sha256": "e453bbedd3bfd2cc1f45bc6b678e3ca2358276cdf1b44a9332718ad716a511ee",
+            "idle_w_before": 24.3809,
+            "vram_mb_before_load": 1027.6796875,
+            "estimated_load_peak": {
+              "ram_percent": 86.28551284545189,
+              "vram_percent": 65.24210444756142
+            },
+            "load_s": 4.627321799998754,
+            "vram_mb_after_load": 10238.96484375,
+            "server_cmd": [
+              "D:/tools/llama.cpp/b12815/llama-server.exe",
+              "-m",
+              "D:/models/qwen3/Qwen3-14B-Q4_K_M.gguf",
+              "--port",
+              "8091",
+              "-c",
+              "4096",
+              "-ngl",
+              "999",
+              "--parallel",
+              "1",
+              "--no-webui"
+            ],
+            "finished": "2026-11-28T05:46:24.344847+00:00",
+            "status": "completed",
+            "rows_written": 201
+          }
+        ]
+      }
+    },
+    {
+      "qwen3-1.7b": {
+        "rows": 201,
+        "prediction_sha256": "2f84e2012987f4eeb77b9703b5e50a5414bae7c2afe70c40a7356e314741dde4",
+        "metadata_sha256": "70b54ecf75753be1b896ffc49a6ddcee338c15a340a46e90ea9211c5dc20f395",
+        "sessions": [
+          {
+            "model": "qwen3-1.7b",
+            "path": "D:/models/qwen3/Qwen3-1.7B-Q4_K_M.gguf",
+            "params_b": 1.7,
+            "rung": 0,
+            "gpu": {
+              "name": "NVIDIA GeForce RTX 5080",
+              "driver": "621.14",
+              "vram_total_mb": 16303.0
+            },
+            "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+            "started": "2026-11-27T18:15:34.415978+00:00",
+            "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+            "code_sha256": "e10d4bc9a8eef714d275de9f713bedd52b9dcbcce1efac30ae94cfb3146c4baa",
+            "rows_before": 0,
+            "memory_guard_sha256": "e453bbedd3bfd2cc1f45bc6b678e3ca2358276cdf1b44a9332718ad716a511ee",
+            "idle_w_before": 22.7104,
+            "vram_mb_before_load": 2107.0078125,
+            "estimated_load_peak": {
+              "ram_percent": 84.68137174330623,
+              "vram_percent": 26.70696852639037
+            },
+            "load_s": 2.049169100000654,
+            "vram_mb_after_load": 3930.10546875,
+            "server_cmd": [
+              "D:/tools/llama.cpp/b12815/llama-server.exe",
+              "-m",
+              "D:/models/qwen3/Qwen3-1.7B-Q4_K_M.gguf",
+              "--port",
+              "8091",
+              "-c",
+              "4096",
+              "-ngl",
+              "999",
+              "--parallel",
+              "1",
+              "--no-webui"
+            ],
+            "finished": "2026-11-27T18:17:07.686198+00:00",
+            "status": "completed",
+            "rows_written": 201
+          }
+        ]
+      },
+      "qwen3-4b": {
+        "rows": 201,
+        "prediction_sha256": "719817ff8d260a640b397d0130edf3f90f48bb09b75f140c76402ef11aba5174",
+        "metadata_sha256": "498ae0e0049ab55ace7429942abb7e4fa4f4b18204504d51edc457485ba57bf0",
+        "sessions": [
+          {
+            "model": "qwen3-4b",
+            "path": "D:/models/qwen3/Qwen3-4B-Q4_K_M.gguf",
+            "params_b": 4.0,
+            "rung": 1,
+            "gpu": {
+              "name": "NVIDIA GeForce RTX 5080",
+              "driver": "621.14",
+              "vram_total_mb": 16303.0
+            },
+            "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+            "started": "2026-11-28T01:01:52.615144+00:00",
+            "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+            "code_sha256": "e10d4bc9a8eef714d275de9f713bedd52b9dcbcce1efac30ae94cfb3146c4baa",
+            "rows_before": 0,
+            "memory_guard_sha256": "e453bbedd3bfd2cc1f45bc6b678e3ca2358276cdf1b44a9332718ad716a511ee",
+            "idle_w_before": 20.4238,
+            "vram_mb_before_load": 1506.64453125,
+            "estimated_load_peak": {
+              "ram_percent": 73.89241839789392,
+              "vram_percent": 30.13087512890649
+            },
+            "load_s": 2.07095400000253,
+            "vram_mb_after_load": 4801.7421875,
+            "server_cmd": [
+              "D:/tools/llama.cpp/b12815/llama-server.exe",
+              "-m",
+              "D:/models/qwen3/Qwen3-4B-Q4_K_M.gguf",
+              "--port",
+              "8091",
+              "-c",
+              "4096",
+              "-ngl",
+              "999",
+              "--parallel",
+              "1",
+              "--no-webui"
+            ],
+            "finished": "2026-11-28T01:04:04.626590+00:00",
+            "status": "completed",
+            "rows_written": 201
+          }
+        ]
+      },
+      "qwen3-8b": {
+        "rows": 201,
+        "prediction_sha256": "1b9ba21cca356a12dc48b28188530d39b05cc0c83c3fcd028ed4a29c981a9ad7",
+        "metadata_sha256": "e12740191d3d4f350e614430d341b1adbc61cf5f28c657a0f542e0507dce1f6f",
+        "sessions": [
+          {
+            "model": "qwen3-8b",
+            "path": "D:/models/qwen3/Qwen3-8B-Q4_K_M.gguf",
+            "params_b": 8.2,
+            "rung": 2,
+            "gpu": {
+              "name": "NVIDIA GeForce RTX 5080",
+              "driver": "621.14",
+              "vram_total_mb": 16303.0
+            },
+            "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+            "started": "2026-11-28T01:04:14.629825+00:00",
+            "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+            "code_sha256": "e10d4bc9a8eef714d275de9f713bedd52b9dcbcce1efac30ae94cfb3146c4baa",
+            "rows_before": 0,
+            "memory_guard_sha256": "e453bbedd3bfd2cc1f45bc6b678e3ca2358276cdf1b44a9332718ad716a511ee",
+            "idle_w_before": 20.0048,
+            "vram_mb_before_load": 1506.64453125,
+            "estimated_load_peak": {
+              "ram_percent": 81.85473888533394,
+              "vram_percent": 44.93352457956837
+            },
+            "load_s": 2.5724470999994082,
+            "vram_mb_after_load": 6909.7421875,
+            "server_cmd": [
+              "D:/tools/llama.cpp/b12815/llama-server.exe",
+              "-m",
+              "D:/models/qwen3/Qwen3-8B-Q4_K_M.gguf",
+              "--port",
+              "8091",
+              "-c",
+              "4096",
+              "-ngl",
+              "999",
+              "--parallel",
+              "1",
+              "--no-webui"
+            ],
+            "finished": "2026-11-28T01:07:34.154952+00:00",
+            "status": "completed",
+            "rows_written": 201
+          }
+        ]
+      },
+      "qwen3-14b": {
+        "rows": 201,
+        "prediction_sha256": "e7c9055c0cc5899d1c37591fe7ffc25268ab553ad78a9c06193573a00093be37",
+        "metadata_sha256": "22a4866586c5fd2945c3083293f50b29063e0e93906bea99402bf05bdbdaa238",
+        "sessions": [
+          {
+            "model": "qwen3-14b",
+            "path": "D:/models/qwen3/Qwen3-14B-Q4_K_M.gguf",
+            "params_b": 14.8,
+            "rung": 3,
+            "gpu": {
+              "name": "NVIDIA GeForce RTX 5080",
+              "driver": "621.14",
+              "vram_total_mb": 16303.0
+            },
+            "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+            "started": "2026-11-28T05:47:04.961139+00:00",
+            "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+            "code_sha256": "e10d4bc9a8eef714d275de9f713bedd52b9dcbcce1efac30ae94cfb3146c4baa",
+            "rows_before": 0,
+            "memory_guard_sha256": "e453bbedd3bfd2cc1f45bc6b678e3ca2358276cdf1b44a9332718ad716a511ee",
+            "idle_w_before": 21.948900000000002,
+            "vram_mb_before_load": 989.61328125,
+            "estimated_load_peak": {
+              "ram_percent": 86.01439937597767,
+              "vram_percent": 65.00861118711855
+            },
+            "load_s": 4.591333899996243,
+            "vram_mb_after_load": 10203.7109375,
+            "server_cmd": [
+              "D:/tools/llama.cpp/b12815/llama-server.exe",
+              "-m",
+              "D:/models/qwen3/Qwen3-14B-Q4_K_M.gguf",
+              "--port",
+              "8091",
+              "-c",
+              "4096",
+              "-ngl",
+              "999",
+              "--parallel",
+              "1",
+              "--no-webui"
+            ],
+            "finished": "2026-11-28T05:51:32.622552+00:00",
+            "status": "completed",
+            "rows_written": 201
+          }
+        ]
+      }
+    },
+    {
+      "qwen3-1.7b": {
+        "rows": 201,
+        "prediction_sha256": "b4c6dcd47dc4b0fc805259b9545f5f0989a2da9beec259c760864799793e26dc",
+        "metadata_sha256": "58b60fef415624f2b6cc0b1cfbb8a58d3062fba854e1ad1121cf38324f6a63b4",
+        "sessions": [
+          {
+            "model": "qwen3-1.7b",
+            "path": "D:/models/qwen3/Qwen3-1.7B-Q4_K_M.gguf",
+            "params_b": 1.7,
+            "rung": 0,
+            "gpu": {
+              "name": "NVIDIA GeForce RTX 5080",
+              "driver": "621.14",
+              "vram_total_mb": 16303.0
+            },
+            "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+            "started": "2026-11-27T18:17:18.288045+00:00",
+            "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+            "code_sha256": "e10d4bc9a8eef714d275de9f713bedd52b9dcbcce1efac30ae94cfb3146c4baa",
+            "rows_before": 0,
+            "memory_guard_sha256": "e453bbedd3bfd2cc1f45bc6b678e3ca2358276cdf1b44a9332718ad716a511ee",
+            "idle_w_before": 22.5646,
+            "vram_mb_before_load": 2102.1953125,
+            "estimated_load_peak": {
+              "ram_percent": 83.51723345678879,
+              "vram_percent": 26.67744941947753
+            },
+            "load_s": 1.5409434999983205,
+            "vram_mb_after_load": 3928.23046875,
+            "server_cmd": [
+              "D:/tools/llama.cpp/b12815/llama-server.exe",
+              "-m",
+              "D:/models/qwen3/Qwen3-1.7B-Q4_K_M.gguf",
+              "--port",
+              "8091",
+              "-c",
+              "4096",
+              "-ngl",
+              "999",
+              "--parallel",
+              "1",
+              "--no-webui"
+            ],
+            "finished": "2026-11-27T18:18:57.123901+00:00",
+            "status": "completed",
+            "rows_written": 201
+          }
+        ]
+      },
+      "qwen3-4b": {
+        "rows": 201,
+        "prediction_sha256": "fb7580b808d0987a585cb0450feb1a501e7710c82e67ad5a06436b32cc59a08a",
+        "metadata_sha256": "e7cfa1ca5846afbb4f1a09f6f01ea9c8dfb4349327694b2e480cc824bc52d3b4",
+        "sessions": [
+          {
+            "model": "qwen3-4b",
+            "path": "D:/models/qwen3/Qwen3-4B-Q4_K_M.gguf",
+            "params_b": 4.0,
+            "rung": 1,
+            "gpu": {
+              "name": "NVIDIA GeForce RTX 5080",
+              "driver": "621.14",
+              "vram_total_mb": 16303.0
+            },
+            "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+            "started": "2026-11-28T01:07:44.715932+00:00",
+            "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+            "code_sha256": "e10d4bc9a8eef714d275de9f713bedd52b9dcbcce1efac30ae94cfb3146c4baa",
+            "rows_before": 0,
+            "memory_guard_sha256": "e453bbedd3bfd2cc1f45bc6b678e3ca2358276cdf1b44a9332718ad716a511ee",
+            "idle_w_before": 20.105600000000003,
+            "vram_mb_before_load": 1506.64453125,
+            "estimated_load_peak": {
+              "ram_percent": 76.44690975471762,
+              "vram_percent": 30.13087512890649
+            },
+            "load_s": 2.051380799995968,
+            "vram_mb_after_load": 4801.7421875,
+            "server_cmd": [
+              "D:/tools/llama.cpp/b12815/llama-server.exe",
+              "-m",
+              "D:/models/qwen3/Qwen3-4B-Q4_K_M.gguf",
+              "--port",
+              "8091",
+              "-c",
+              "4096",
+              "-ngl",
+              "999",
+              "--parallel",
+              "1",
+              "--no-webui"
+            ],
+            "finished": "2026-11-28T01:09:56.510955+00:00",
+            "status": "completed",
+            "rows_written": 201
+          }
+        ]
+      },
+      "qwen3-8b": {
+        "rows": 201,
+        "prediction_sha256": "914a19639343c796d6db99e42d17412b26f35818f8dcb03e7c01cec62d1dbadb",
+        "metadata_sha256": "44796cd4b6c1bc07c2976f0ca13621d57bc1fc67a5d0307f3a63473031fbe74c",
+        "sessions": [
+          {
+            "model": "qwen3-8b",
+            "path": "D:/models/qwen3/Qwen3-8B-Q4_K_M.gguf",
+            "params_b": 8.2,
+            "rung": 2,
+            "gpu": {
+              "name": "NVIDIA GeForce RTX 5080",
+              "driver": "621.14",
+              "vram_total_mb": 16303.0
+            },
+            "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+            "started": "2026-11-28T01:10:06.514586+00:00",
+            "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+            "code_sha256": "e10d4bc9a8eef714d275de9f713bedd52b9dcbcce1efac30ae94cfb3146c4baa",
+            "rows_before": 0,
+            "memory_guard_sha256": "e453bbedd3bfd2cc1f45bc6b678e3ca2358276cdf1b44a9332718ad716a511ee",
+            "idle_w_before": 20.318,
+            "vram_mb_before_load": 1506.64453125,
+            "estimated_load_peak": {
+              "ram_percent": 82.23496715857185,
+              "vram_percent": 44.93352457956837
+            },
+            "load_s": 2.570761800001492,
+            "vram_mb_after_load": 6909.7421875,
+            "server_cmd": [
+              "D:/tools/llama.cpp/b12815/llama-server.exe",
+              "-m",
+              "D:/models/qwen3/Qwen3-8B-Q4_K_M.gguf",
+              "--port",
+              "8091",
+              "-c",
+              "4096",
+              "-ngl",
+              "999",
+              "--parallel",
+              "1",
+              "--no-webui"
+            ],
+            "finished": "2026-11-28T01:13:26.020415+00:00",
+            "status": "completed",
+            "rows_written": 201
+          }
+        ]
+      },
+      "qwen3-14b": {
+        "rows": 201,
+        "prediction_sha256": "1359928ef0a5c88f6af5251bc79a3ec39ae4c0142fa777e16370a002aa802a1d",
+        "metadata_sha256": "cde97acd883e8afc4b27f76b800d2b414b7a0560d124538781f8894ab2106ce1",
+        "sessions": [
+          {
+            "model": "qwen3-14b",
+            "path": "D:/models/qwen3/Qwen3-14B-Q4_K_M.gguf",
+            "params_b": 14.8,
+            "rung": 3,
+            "gpu": {
+              "name": "NVIDIA GeForce RTX 5080",
+              "driver": "621.14",
+              "vram_total_mb": 16303.0
+            },
+            "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+            "started": "2026-11-28T05:52:13.235722+00:00",
+            "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+            "code_sha256": "e10d4bc9a8eef714d275de9f713bedd52b9dcbcce1efac30ae94cfb3146c4baa",
+            "rows_before": 0,
+            "memory_guard_sha256": "e453bbedd3bfd2cc1f45bc6b678e3ca2358276cdf1b44a9332718ad716a511ee",
+            "idle_w_before": 21.7576,
+            "vram_mb_before_load": 998.30078125,
+            "estimated_load_peak": {
+              "ram_percent": 85.84059029986855,
+              "vram_percent": 65.0618989255716
+            },
+            "load_s": 4.090731700001925,
+            "vram_mb_after_load": 10210.3984375,
+            "server_cmd": [
+              "D:/tools/llama.cpp/b12815/llama-server.exe",
+              "-m",
+              "D:/models/qwen3/Qwen3-14B-Q4_K_M.gguf",
+              "--port",
+              "8091",
+              "-c",
+              "4096",
+              "-ngl",
+              "999",
+              "--parallel",
+              "1",
+              "--no-webui"
+            ],
+            "finished": "2026-11-28T05:56:35.891312+00:00",
+            "status": "completed",
+            "rows_written": 201
+          }
+        ]
+      }
+    }
+  ]
+}
