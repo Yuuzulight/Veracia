@@ -403,25 +403,26 @@ def figures(T, K, models, ptab, curves, rq1, out: Path):
     # Fig 1: accuracy vs mean GPU-seconds per item
     fig, ax = plt.subplots(figsize=(3.3, 2.6))
     _style(ax)
+    labels = {"predictive": "Predictive router", "cascade": "Confidence cascade", "heuristic": "Language-by-task rule"}
     for name, cur in curves.items():
-        xs = [c["cost"].mean() for c in cur]
+        xs = [1000 * c["cost"].mean() for c in cur]
         ys = [100 * c["correct"].mean() for c in cur]
         order = np.argsort(xs)
-        ax.plot(np.array(xs)[order], np.array(ys)[order], color=SERIES[name], lw=1.5, label=name)
+        ax.plot(np.array(xs)[order], np.array(ys)[order], color=SERIES[name], lw=1.5, label=labels[name])
         star = ptab.loc[ptab.policy == name].iloc[0]
-        ax.plot(star.mean_cost_s, 100 * star.accuracy, "o", ms=5, color=SERIES[name], mec="white", mew=1)
+        ax.plot(1000 * star.mean_cost_s, 100 * star.accuracy, "o", ms=5, color=SERIES[name], mec="white", mew=1)
     singles = ptab[ptab.policy.str.startswith("single_")]
-    ax.plot(singles.mean_cost_s, 100 * singles.accuracy, color=MUTED, lw=0.8, ls="--", zorder=1)
+    ax.plot(1000 * singles.mean_cost_s, 100 * singles.accuracy, color=MUTED, lw=0.8, ls="--", zorder=1)
     for _, r in singles.iterrows():
         k = int(r.policy.split("_")[1])
-        ax.plot(r.mean_cost_s, 100 * r.accuracy, "s", ms=4, color=MUTED)
-        ax.annotate(models[k].replace("qwen3-", ""), (r.mean_cost_s, 100 * r.accuracy), xytext=(3, -8),
-                    textcoords="offset points", fontsize=6.5, color=INK2)
+        ax.plot(1000 * r.mean_cost_s, 100 * r.accuracy, "s", ms=4, color=MUTED)
+        ax.annotate(models[k].replace("qwen3-", "").upper(), (1000 * r.mean_cost_s, 100 * r.accuracy),
+                    xytext=(3, -8), textcoords="offset points", fontsize=6.5, color=INK2)
     orc = ptab.loc[ptab.policy == "oracle"].iloc[0]
-    ax.plot(orc.mean_cost_s, 100 * orc.accuracy, "*", ms=8, color=INK)
-    ax.annotate("oracle", (orc.mean_cost_s, 100 * orc.accuracy), xytext=(4, -3), textcoords="offset points",
+    ax.plot(1000 * orc.mean_cost_s, 100 * orc.accuracy, "*", ms=8, color=INK)
+    ax.annotate("Oracle", (1000 * orc.mean_cost_s, 100 * orc.accuracy), xytext=(4, -3), textcoords="offset points",
                 fontsize=6.5, color=INK2)
-    ax.set_xlabel("Mean model-call time per item (s)")
+    ax.set_xlabel("Mean model-call time per item (ms)")
     ax.set_ylabel("Accuracy (%)")
     ax.legend(frameon=False, fontsize=6.5, loc="lower right")
     fig.tight_layout()

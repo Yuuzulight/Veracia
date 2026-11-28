@@ -477,29 +477,19 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 9.0pt on input line 44.
-
-Underfull \hbox (badness 1158) in paragraph at lines 58--63
-[]\T1/ptm/m/n/10.95 We com-pare four Qwen3 sizes across nine
- []
-
-
-Underfull \hbox (badness 1137) in paragraph at lines 58--63
-\T1/ptm/m/n/10.95 lan-guages, in-clud-ing six from South-east Asia,
- []
-
-
-Underfull \hbox (badness 1087) in paragraph at lines 58--63
-\T1/ptm/m/n/10.95 and keep trans-la-tions of each source item to-
- []
-
-[1
+(Font)              scaled to size 9.0pt on input line 41.
+ [1
 
 
 
 ]
-Underfull \hbox (badness 1655) in paragraph at lines 83--87
+Underfull \hbox (badness 1655) in paragraph at lines 78--82
 \T1/ptm/m/n/10.95 The au-thor ap-proved these hy-pothe-ses on 27
+ []
+
+
+Underfull \hbox (badness 1163) in paragraph at lines 88--93
+\T1/ptm/m/n/10.95 de-fines this heuris-tic as the cell-accuracy
  []
 
 File: figures/benchmark-pipeline.pdf Graphic file (type pdf)
@@ -507,65 +497,89 @@ File: figures/benchmark-pipeline.pdf Graphic file (type pdf)
 File: figures/router-decision.pdf Graphic file (type pdf)
 <use figures/router-decision.pdf>
 [2]
-Underfull \hbox (badness 10000) in paragraph at lines 148--152
+Underfull \hbox (badness 10000) in paragraph at lines 152--159
  []\T1/ptm/b/n/10.95 Statistics.[] \T1/ptm/m/n/10.95 Con-fi-dence in-ter-vals c
 ome from
  []
 
 
-Underfull \hbox (badness 6396) in paragraph at lines 161--166
+Underfull \hbox (badness 1360) in paragraph at lines 166--175
+\T1/ptm/m/n/10.95 prob-lems (250 $\OMS/cmsy/m/n/10.95 ^^B$ \T1/ptm/m/n/10.95 4:
+ en, zh, ja, th), giv-ing
+ []
+
+
+Underfull \hbox (badness 6396) in paragraph at lines 175--183
  []\T1/ptm/b/n/10.95 Inference.[] \T1/ptm/m/n/10.95 llama.cpp server (build b12
 815),
  []
 
 [3]
-Underfull \hbox (badness 1603) in paragraph at lines 184--190
+Underfull \hbox (badness 2591) in paragraph at lines 193--197
+\T1/ptm/m/n/10.95 scor-ing, re-mov-ing the reference-solution step
+ []
+
+
+Underfull \hbox (badness 2486) in paragraph at lines 198--205
+[]\T1/ptm/m/n/10.95 With the orig-i-nal fea-ture spec-i-fi-ca-tion and
+ []
+
+
+Underfull \hbox (badness 1603) in paragraph at lines 226--232
 \T1/ptm/m/n/10.95 are gen-er-ated while a multiple-choice an-swer
  []
 
-File: ../results/processed/figures/pareto.pdf Graphic file (type pdf)
-<use ../results/processed/figures/pareto.pdf>
+File: ../results/amended/figures/pareto.pdf Graphic file (type pdf)
+<use ../results/amended/figures/pareto.pdf>
 
-Underfull \hbox (badness 5548) in paragraph at lines 200--208
-[]\T1/ptm/m/n/10.95 The pre-dic-tive router ex-ceeded allocation-
+Underfull \hbox (badness 4072) in paragraph at lines 243--250
+ []\T1/ptm/b/n/10.95 Comparison poli-cies (H3b).[] \T1/ptm/m/n/10.95 The pre-di
+c-tive
  []
 
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \hbox (badness 1270) in paragraph at lines 243--250
+\T1/ptm/m/n/10.95 thresh-old kept training-fold ac-cu-racy within 1
+ []
 
+[4]
 File: figures/policy-comparison.pdf Graphic file (type pdf)
 <use figures/policy-comparison.pdf>
- [4]
-Underfull \hbox (badness 10000) in paragraph at lines 278--283
+
+Underfull \hbox (badness 1205) in paragraph at lines 292--302
+[]\T1/ptm/m/n/10.95 English had the small-est raw gap in ev-ery
+ []
+
+
+Underfull \hbox (badness 1430) in paragraph at lines 303--310
+ []\T1/ptm/b/n/10.95 Format fail-ures.[] \T1/ptm/m/n/10.95 Un-der the orig-i-na
+l scor-ing,
+ []
+
+[5]
+Underfull \hbox (badness 10000) in paragraph at lines 344--350
  []\T1/ptm/b/n/10.95 Predicting small-model suf-fi-ciency (H2).[]
  []
 
 
-Underfull \hbox (badness 2538) in paragraph at lines 284--293
- []\T1/ptm/b/n/10.95 Post-generation con-fi-dence (H2b).[] \T1/ptm/m/n/10.95 Ov
-er all
+Underfull \hbox (badness 10000) in paragraph at lines 351--358
+ []\T1/ptm/b/n/10.95 Post-generation con-fi-dence (H2b).[] \T1/ptm/m/n/10.95 Wi
+th
  []
 
 
-Underfull \hbox (badness 3375) in paragraph at lines 310--318
+Underfull \hbox (badness 1117) in paragraph at lines 367--375
+[]\T1/ptm/m/n/10.95 The amend-ment ad-dresses miss-ing multiple-
+ []
+
+
+Underfull \hbox (badness 3375) in paragraph at lines 376--384
 []\T1/ptm/m/n/10.95 Host-memory lim-its in-ter-rupted three runs,
  []
 
-
-Underfull \hbox (badness 1960) in paragraph at lines 320--328
-\T1/ptm/m/n/10.95 sav-ings came from maths items in four lan-
- []
-
-[5]
 LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 10.95pt on input line 332.
- [6]
-Underfull \hbox (badness 3386) in paragraph at lines 422--426
- []\T1/ptm/b/n/10.95 Timing re-peats and re-sources.[] \T1/ptm/m/n/10.95 Across
- the
- []
-
-(main.bbl
+(Font)              scaled to size 10.95pt on input line 406.
+[6] (main.bbl
 Underfull \hbox (badness 2173) in paragraph at lines 27--36
 []\T1/ptm/m/n/10 Lucas Ban-darkar, Davis Liang, Ben-jamin Muller,
  []
@@ -585,7 +599,7 @@ Underfull \hbox (badness 2762) in paragraph at lines 90--95
 []\T1/ptm/m/n/10 Qitian Ja-son Hu, Ja-cob Bieker, Xi-uyu Li, Nan
  []
 
-
+[7]
 Underfull \hbox (badness 1360) in paragraph at lines 124--136
 \T1/ptm/m/n/10 Ak-bar, Lester James V. Mi-randa, Jen-nifer San-
  []
@@ -600,7 +614,7 @@ Underfull \hbox (badness 3460) in paragraph at lines 124--136
 \T1/ptm/m/n/10 man, Joel Ruben Antony Mo-niz, Muham-mad
  []
 
-[7]
+
 Underfull \hbox (badness 2229) in paragraph at lines 156--162
 []\T1/ptm/m/n/10 Isaac Ong, Am-jad Alma-hairi, Vin-cent Wu, Wei-
  []
@@ -640,8 +654,14 @@ Underfull \hbox (badness 2717) in paragraph at lines 234--243
 \T1/ptm/m/n/10 Huitao Li, Xin Li, Kunyu Yu, Rui-hai Dong,
  []
 
-) [8] (main.aux)
+[8])
+Underfull \hbox (badness 3386) in paragraph at lines 477--481
+ []\T1/ptm/b/n/10.95 Timing re-peats and re-sources.[] \T1/ptm/m/n/10.95 Across
+ the
+ []
+
+[9] (main.aux)
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 4A24F7FBCF9893D79452383901571A75;1225.
+(rerunfilecheck)             Checksum: 82D1F486CA5102ACA3EBFC099E91F081;1064.
  )
-Output written on main.xdv (8 pages, 77588 bytes).
+Output written on main.xdv (9 pages, 84000 bytes).

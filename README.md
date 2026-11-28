@@ -1,6 +1,6 @@
 # Veracia
 
-A small evaluation harness for two very different systems that turn out to ask the same question: is this model's output actually trustworthy, or does it just look fine at a glance?
+A small evaluation harness for retrieval-augmented generation, text classification and multilingual model routing.
 
 [Hecate](https://github.com/Yuuzulight/Hecate) runs RAG over a document set and has to answer "is this response grounded in what we retrieved." [Veritarach](https://github.com/Yuuzulight/Veritarach) is a fine-tuned classifier that has to answer "is this text AI-generated." Different problems, different metrics, but both projects eventually need the same three things: run a labeled test set through a prediction function, score each case, and produce a report that says more than a single number.
 
@@ -19,6 +19,7 @@ veracia/
 ├── core/                     # runner, report, dataset loader, plugin interface
 └── plugins/
     ├── hecate_rag/           # wraps Hecate's faithfulness + relevance scores
+    ├── slm_routing/          # scores local LLMs and records inference costs
     └── veritarach_classifier/  # confusion matrix, generalization, adversarial checks
 ```
 
@@ -39,7 +40,7 @@ results = runner.run(dataset)
 render_markdown(results, plugin.aggregate(results), name="Veritarach holdout", path="reports/veritarach_holdout.md")
 ```
 
-## The two plugins
+## Evaluation plugins
 
 **Hecate** wraps the two metrics Hecate's own evaluator already produces — faithfulness and relevance — and reports them separately rather than averaging them into one number. That's deliberate, not an oversight: Hecate's own docstring argues a composite score would hide the one distinction worth keeping (a faithful-but-irrelevant answer and an unfaithful one fail for completely different reasons). Veracia's eval set (`datasets/hecate_eval_qa.jsonl`) seeds from the same 12 questions Hecate's own test suite uses, so the two aren't scoring against different ground truth by accident.
 
@@ -49,6 +50,8 @@ render_markdown(results, plugin.aggregate(results), name="Veritarach holdout", p
 - An adversarial pass — light paraphrasing of already-correctly-classified samples, to see how much confidence degrades under realistic evasion rather than synthetic noise.
 
 Veritarach's own repo doesn't ship a held-out dataset (the training data is gitignored and lives only on the box it was trained on), so the holdout set here is Veracia's own, built independently rather than reused. If anything that's a stronger check — it means the F1 Veritarach reports gets verified against data it never bootstrapped its own number from.
+
+**Small-model routing** evaluates four quantised Qwen3 models across nine languages on an RTX 5080. The independent study compares single-model inference with predictive routing and confidence-based escalation using held-out source groups. The study directory contains the approved design, decision log and reproduction commands. [Study documentation](research/README.md)
 
 ## What it found
 
@@ -65,4 +68,4 @@ Reports land in `reports/` and aren't checked in — they're regenerated from wh
 
 ## Status
 
-Core interface and both plugins are built: runner, report generator, dataset loader, the Hecate RAG plugin, and Veritarach's confusion matrix, generalization, and adversarial checks. See the [issue tracker](https://github.com/Yuuzulight/Veracia/issues) for history. Still open: a live Hecate report (needs an actual Hecate deployment to run against), and whatever comes out of following up on the generalization gap above.
+The runner, report generator, dataset loader and evaluation plugins are implemented. See the [issue tracker](https://github.com/Yuuzulight/Veracia/issues) for history. Still open: a live Hecate report (needs an actual Hecate deployment to run against), and whatever comes out of following up on the generalization gap above.

@@ -7,6 +7,7 @@ The primary analysis (analyse.py) is unchanged; asserts below check that this sc
 """
 import argparse
 import json
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -42,8 +43,10 @@ def saving(boot, t_policy, t_large, mask):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--boot", type=int, default=10000)
+    ap.add_argument("--raw", default=str(ROOT / "results" / "raw"))
+    ap.add_argument("--processed", default=str(ROOT / "results" / "processed"))
     args = ap.parse_args()
-    proc, raw = ROOT / "results" / "processed", ROOT / "results" / "raw"
+    proc, raw = Path(args.processed), Path(args.raw)
     seed = json.loads((ROOT / "configs" / "run.json").read_text())["seed"]
     T = pd.read_parquet(proc / "item_table.parquet").merge(pd.read_parquet(proc / "routing_audit.parquet"), on="id")
     boot = Boot(T["group"], args.boot, seed)
@@ -109,8 +112,31 @@ def main():
     out["h3_saving"] = {"all_items": saving(boot, tp, t[:, 3], np.ones(len(T), bool)),
                         "excluding_unmonitored_14b_rows": saving(boot, tp, t[:, 3], not_legacy)}
 
+    # 7. Each policy minus 14B alone, accuracy (points) and mean model-call time (ms), for the policy figure.
+    f_pred, f_rule = T["predictive"].to_numpy(int), T["heuristic"].to_numpy(int)
+    shares = np.bincount(f_pred, minlength=K) / len(T)  # random routing in expectation, as in routing.py
+    pols = {"predictive": (c[idx, f_pred], t[idx, f_pred]), "heuristic": (c[idx, f_rule], t[idx, f_rule]),
+            "random_matched": (c @ shares, t @ shares)}
+    out["vs_14b"] = {}
+    for name, (cp, tp) in pols.items():
+        a, da = boot.mean(cp - c[:, 3])
+        s, ds = boot.mean(tp - t[:, 3])
+        out["vs_14b"][name] = {"accuracy_pp": float(100 * a), "ci_pp": [100 * x for x in ci(da)],
+                               "time_ms": float(1000 * s), "ci_ms": [1000 * x for x in ci(ds)]}
+
+    # Post hoc paired comparison at the two selected operating points.
+    c_rule, t_rule = pols["heuristic"]
+    c_router, t_router = pols["predictive"]
+    a, da = boot.mean(c_rule - c_router)
+    s, ds = boot.mean(t_rule - t_router)
+    out["rule_minus_predictive"] = {
+        "accuracy_pp": float(100 * a), "ci_pp": [100 * x for x in ci(da)],
+        "time_ms": float(1000 * s), "ci_ms": [1000 * x for x in ci(ds)],
+    }
+
     # Self-check: reproduce published primary numbers from analyse.py.
     hyp = json.loads((proc / "hypotheses.json").read_text())
+    assert abs(out["vs_14b"]["predictive"]["accuracy_pp"] / 100 - hyp["RQ3"]["acc_diff_vs_largest"]) < 1e-9
     assert abs(out["h1b_scored"]["mean"] - hyp["RQ1"]["H1b"]["mean"]) < 1e-9
     assert abs(conf["all"]["mmlu_prox"]["auroc"] - hyp["RQ2"]["confidence_auroc_small"]["mmlu_prox"]["auroc"]) < 1e-9
     assert abs(out["h3_saving"]["all_items"]["saving"] - hyp["RQ3"]["gpu_time_saving"]) < 1e-9

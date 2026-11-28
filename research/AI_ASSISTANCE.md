@@ -10,7 +10,7 @@ the design and every deviation, and is solely responsible for all scientific cla
 
 | Tool | Provider | Used | Main role |
 |---|---|---|---|
-| Claude Code | Anthropic | 27–28 Nov 2026 | Literature search, study design drafts, code, pre-publication review and revision |
+| Claude Code | Anthropic | 27–29 Nov 2026 | Literature search, study design drafts, code, pre-publication review and revision, scoring-amendment rescoring and amended analysis |
 | Antigravity | Google DeepMind (Gemini) | 28 Nov 2026 | Live benchmark monitoring, review of this file |
 | Codex | OpenAI | from 28 Nov 2026 | Run auditing and recovery, analysis, results and manuscript drafting, application materials |
 
@@ -29,8 +29,12 @@ Aurora Ong, independent researcher.
 - Provided the workstation (RTX 5080 16 GB) and directed benchmark execution and verification.
 - Approved the post hoc analysis that removes the MGSM reference-solution step count from the router inputs.
 - Before publication, independently recomputed the reported results from the output files, checked each
-  citation against its source, and read and reviewed the routing and analysis code (`scripts/routing.py`,
-  `scripts/analyse.py`). These checks found no discrepancies.
+  citation against its source, and reviewed all the study code. These checks found no discrepancies.
+- Answered a section-by-section interview on the paper in their own words, made the remaining framing
+  decisions (leading with the deployable 5.0% saving, the letter-restricted scoring amendment, the
+  rule-versus-router comparison, the Southeast Asian claim), then rewrote the abstract, motivation, results
+  framing and conclusion, and added the post hoc rule-versus-router comparison to `scripts/supplementary.py`.
+- Wrote the paper's AI-assistance statement.
 
 ## Work by research phase
 
@@ -63,8 +67,16 @@ Aurora Ong, independent researcher.
 - **Claude Code (pre-publication review):** added `scripts/supplementary.py`, which writes
   `results/processed/supplementary.json`. It covers format-failure rates, confidence AUROC on answered items,
   H1b with unanswered items credited at chance, time savings by dataset, timing by run session, and the H3
-  saving without the first 14B session. The script checks that it reproduces the primary results;
-  `analyse.py` was not changed.
+  saving without the first 14B session, and each policy's difference from 14B with confidence intervals.
+  The script checks that it reproduces the primary results. In `analyse.py`, only the Pareto figure's
+  labels and time units changed; a full rerun reproduced every other analysis output exactly.
+- **Claude Code (scoring amendment, 2026-11-29):** after the author decided on letter-restricted scoring and
+  recorded the amendment in `DECISIONS.md`, wrote `scripts/rescore_mcq.py` and ran it under the memory guard.
+  It rescored the 2,527 format-failure items across the four models; a seeded 50-item check per model
+  reproduced all 200 original predictions. For the 14B run the author raised the launch admission limit from
+  90% to 92% (stop line 92% and 95% ceiling unchanged); its peak was 72% RAM. Claude Code then merged the
+  results into `results/amended_raw/`, ran the amended analysis and supplementary analysis into
+  `results/amended/`, and redrew the policy and Pareto figures from them. The original results are unchanged.
 
 ### Writing
 - **Claude Code:** drafted the first non-results sections of `paper/main.tex` (Introduction, Related Work,
@@ -74,8 +86,12 @@ Aurora Ong, independent researcher.
 - **Claude Code (pre-publication review):** reviewed the manuscript, statistics, figures and all 27 citations
   against publisher and arXiv records, then revised `paper/main.tex` to report the supplementary results, the
   planned analyses already computed (ablations, leave-one-language-out, GEE, H1c, timing spread, VRAM and
-  energy) and the deviations from the plan. At the author's request it committed the study code and results.
-- **Author:** directed each revision and decided what to keep.
+  energy) and the deviations from the plan. It then made the review's remaining fixes: consistent policy
+  names and units, the reversed H1a result, bootstrap p-value reporting, within-language AUROC, a redrawn
+  policy figure (`paper/draw_veracia_figures.py`), table placement and a shorter abstract. At the author's
+  request it committed the study code and results.
+- **Author:** directed each revision and decided what to keep, then rewrote the abstract, motivation, results
+  framing and conclusion, wrote the AI-assistance statement, and updated the paper with the amended results.
 
 ## How AI output was checked
 
@@ -84,7 +100,7 @@ Aurora Ong, independent researcher.
 - Independent verifier scripts (`scripts/verify_*.py`) recheck the data, results and analysis. These scripts were
   also AI-written.
 - The author recomputed the reported numbers by hand from the CSV and JSON outputs, spot-checked raw
-  predictions against their labels, and read the routing and analysis code.
+  predictions against their labels, and reviewed all the study code.
 - Citations were checked against publisher and arXiv records (`paper/CITATIONS.md`), and the author checked
   each cited claim against its source.
 - AI-assisted reviews are internal quality checks, not peer review.

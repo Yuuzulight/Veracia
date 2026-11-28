@@ -1,0 +1,771 @@
+{
+  "models": [
+    "qwen3-1.7b",
+    "qwen3-4b",
+    "qwen3-8b",
+    "qwen3-14b"
+  ],
+  "n_items": 13048,
+  "n_groups": 1396,
+  "data_quality": {
+    "qwen3-1.7b": {
+      "missing": 0,
+      "errors": 0
+    },
+    "qwen3-4b": {
+      "missing": 0,
+      "errors": 0
+    },
+    "qwen3-8b": {
+      "missing": 0,
+      "errors": 0
+    },
+    "qwen3-14b": {
+      "missing": 0,
+      "errors": 0
+    }
+  },
+  "embedding": {
+    "model": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "cpu_ms_per_item": 27.599946949724256
+  },
+  "meta": {
+    "qwen3-1.7b": [
+      {
+        "model": "qwen3-1.7b",
+        "path": "D:/models/qwen3/Qwen3-1.7B-Q4_K_M.gguf",
+        "params_b": 1.7,
+        "rung": 0,
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5080",
+          "driver": "621.14",
+          "vram_total_mb": 16303.0
+        },
+        "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+        "started": "2026-11-27T17:06:18.658055+00:00",
+        "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+        "code_sha256": "ff8f310d92410199074e86729384be9f151021d0c473d5998418acf28b44364c",
+        "idle_w_before": 23.125999999999998,
+        "vram_mb_before_load": 1976.85546875,
+        "load_s": 4.56904459999987,
+        "vram_mb_after_load": 3795.953125,
+        "server_cmd": [
+          "D:/tools/llama.cpp/b12815/llama-server.exe",
+          "-m",
+          "D:/models/qwen3/Qwen3-1.7B-Q4_K_M.gguf",
+          "--port",
+          "8091",
+          "-c",
+          "4096",
+          "-ngl",
+          "999",
+          "--parallel",
+          "1",
+          "--no-webui"
+        ],
+        "finished": "2026-11-27T17:32:15.169877+00:00"
+      }
+    ],
+    "qwen3-4b": [
+      {
+        "model": "qwen3-4b",
+        "path": "D:/models/qwen3/Qwen3-4B-Q4_K_M.gguf",
+        "params_b": 4.0,
+        "rung": 1,
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5080",
+          "driver": "621.14",
+          "vram_total_mb": 16303.0
+        },
+        "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+        "started": "2026-11-27T17:54:31.474856+00:00",
+        "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+        "code_sha256": "a2b5971f57e5410330f64b5ce6d877a248c2ffbc914f16e0a1c87e4d33279967",
+        "rows_before": 0,
+        "memory_guard_sha256": "de061dd122e4ce1b743c901a706a111aa0b793dc9065f7b4ccb606d23571bf70",
+        "idle_w_before": 26.483300000000003,
+        "vram_mb_before_load": 2104.76953125,
+        "load_s": 2.6018833000016457,
+        "vram_mb_after_load": 5401.4921875,
+        "server_cmd": [
+          "D:/tools/llama.cpp/b12815/llama-server.exe",
+          "-m",
+          "D:/models/qwen3/Qwen3-4B-Q4_K_M.gguf",
+          "--port",
+          "8091",
+          "-c",
+          "4096",
+          "-ngl",
+          "999",
+          "--parallel",
+          "1",
+          "--no-webui"
+        ],
+        "finished": "2026-11-27T18:12:03.811022+00:00",
+        "status": "interrupted",
+        "rows_written": 6230
+      },
+      {
+        "model": "qwen3-4b",
+        "path": "D:/models/qwen3/Qwen3-4B-Q4_K_M.gguf",
+        "params_b": 4.0,
+        "rung": 1,
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5080",
+          "driver": "621.14",
+          "vram_total_mb": 16303.0
+        },
+        "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+        "started": "2026-11-27T18:19:14.240855+00:00",
+        "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+        "code_sha256": "e10d4bc9a8eef714d275de9f713bedd52b9dcbcce1efac30ae94cfb3146c4baa",
+        "rows_before": 6230,
+        "memory_guard_sha256": "e453bbedd3bfd2cc1f45bc6b678e3ca2358276cdf1b44a9332718ad716a511ee",
+        "idle_w_before": 21.900399999999998,
+        "vram_mb_before_load": 2097.3828125,
+        "memory_stop": "Insufficient launch headroom for qwen3-4b (target < 90%)",
+        "finished": "2026-11-27T18:19:24.339083+00:00",
+        "status": "blocked",
+        "rows_written": 0
+      },
+      {
+        "model": "qwen3-4b",
+        "path": "D:/models/qwen3/Qwen3-4B-Q4_K_M.gguf",
+        "params_b": 4.0,
+        "rung": 1,
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5080",
+          "driver": "621.14",
+          "vram_total_mb": 16303.0
+        },
+        "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+        "started": "2026-11-27T23:27:44.374477+00:00",
+        "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+        "code_sha256": "e10d4bc9a8eef714d275de9f713bedd52b9dcbcce1efac30ae94cfb3146c4baa",
+        "rows_before": 6230,
+        "memory_guard_sha256": "e453bbedd3bfd2cc1f45bc6b678e3ca2358276cdf1b44a9332718ad716a511ee",
+        "idle_w_before": 19.476,
+        "vram_mb_before_load": 1990.13671875,
+        "memory_stop": "Insufficient launch headroom for qwen3-4b (target < 90%)",
+        "finished": "2026-11-27T23:27:54.425673+00:00",
+        "status": "blocked",
+        "rows_written": 0
+      },
+      {
+        "model": "qwen3-4b",
+        "path": "D:/models/qwen3/Qwen3-4B-Q4_K_M.gguf",
+        "params_b": 4.0,
+        "rung": 1,
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5080",
+          "driver": "621.14",
+          "vram_total_mb": 16303.0
+        },
+        "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+        "started": "2026-11-27T23:28:54.991015+00:00",
+        "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+        "code_sha256": "e10d4bc9a8eef714d275de9f713bedd52b9dcbcce1efac30ae94cfb3146c4baa",
+        "rows_before": 6230,
+        "memory_guard_sha256": "e453bbedd3bfd2cc1f45bc6b678e3ca2358276cdf1b44a9332718ad716a511ee",
+        "idle_w_before": 19.0764,
+        "vram_mb_before_load": 1797.70703125,
+        "estimated_load_peak": {
+          "ram_percent": 85.95474437215417,
+          "vram_percent": 31.91620604959593
+        },
+        "load_s": 3.6200165999980527,
+        "vram_mb_after_load": 5092.8046875,
+        "server_cmd": [
+          "D:/tools/llama.cpp/b12815/llama-server.exe",
+          "-m",
+          "D:/models/qwen3/Qwen3-4B-Q4_K_M.gguf",
+          "--port",
+          "8091",
+          "-c",
+          "4096",
+          "-ngl",
+          "999",
+          "--parallel",
+          "1",
+          "--no-webui"
+        ],
+        "finished": "2026-11-27T23:48:06.646366+00:00",
+        "status": "completed",
+        "rows_written": 6818
+      }
+    ],
+    "qwen3-8b": [
+      {
+        "model": "qwen3-8b",
+        "path": "D:/models/qwen3/Qwen3-8B-Q4_K_M.gguf",
+        "params_b": 8.2,
+        "rung": 2,
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5080",
+          "driver": "621.14",
+          "vram_total_mb": 16303.0
+        },
+        "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+        "started": "2026-11-27T17:50:21.752238+00:00",
+        "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+        "code_sha256": "a2b5971f57e5410330f64b5ce6d877a248c2ffbc914f16e0a1c87e4d33279967",
+        "rows_before": 0,
+        "memory_guard_sha256": "de061dd122e4ce1b743c901a706a111aa0b793dc9065f7b4ccb606d23571bf70",
+        "idle_w_before": 24.0477,
+        "vram_mb_before_load": 1965.6953125,
+        "load_s": 4.591426000000865,
+        "vram_mb_after_load": 7361.04296875,
+        "server_cmd": [
+          "D:/tools/llama.cpp/b12815/llama-server.exe",
+          "-m",
+          "D:/models/qwen3/Qwen3-8B-Q4_K_M.gguf",
+          "--port",
+          "8091",
+          "-c",
+          "4096",
+          "-ngl",
+          "999",
+          "--parallel",
+          "1",
+          "--no-webui"
+        ],
+        "finished": "2026-11-27T17:54:13.279683+00:00",
+        "status": "interrupted",
+        "rows_written": 715
+      },
+      {
+        "model": "qwen3-8b",
+        "path": "D:/models/qwen3/Qwen3-8B-Q4_K_M.gguf",
+        "params_b": 8.2,
+        "rung": 2,
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5080",
+          "driver": "621.14",
+          "vram_total_mb": 16303.0
+        },
+        "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+        "started": "2026-11-28T00:02:39.088285+00:00",
+        "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+        "code_sha256": "e10d4bc9a8eef714d275de9f713bedd52b9dcbcce1efac30ae94cfb3146c4baa",
+        "rows_before": 715,
+        "memory_guard_sha256": "e453bbedd3bfd2cc1f45bc6b678e3ca2358276cdf1b44a9332718ad716a511ee",
+        "idle_w_before": 20.6269,
+        "vram_mb_before_load": 1514.40234375,
+        "estimated_load_peak": {
+          "ram_percent": 83.84451809879647,
+          "vram_percent": 44.98110976327689
+        },
+        "load_s": 4.08286290000251,
+        "vram_mb_after_load": 6912.1875,
+        "server_cmd": [
+          "D:/tools/llama.cpp/b12815/llama-server.exe",
+          "-m",
+          "D:/models/qwen3/Qwen3-8B-Q4_K_M.gguf",
+          "--port",
+          "8091",
+          "-c",
+          "4096",
+          "-ngl",
+          "999",
+          "--parallel",
+          "1",
+          "--no-webui"
+        ],
+        "finished": "2026-11-28T00:55:50.165933+00:00",
+        "status": "completed",
+        "rows_written": 12333
+      }
+    ],
+    "qwen3-14b": [
+      {
+        "model": "qwen3-14b",
+        "path": "D:/models/qwen3/Qwen3-14B-Q4_K_M.gguf",
+        "params_b": 14.8,
+        "rung": 3,
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5080",
+          "driver": "621.14",
+          "vram_total_mb": 16303.0
+        },
+        "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+        "started": "2026-11-27T17:50:01.068238+00:00",
+        "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+        "code_sha256": "a2b5971f57e5410330f64b5ce6d877a248c2ffbc914f16e0a1c87e4d33279967",
+        "rows_before": 2627,
+        "memory_guard_sha256": "de061dd122e4ce1b743c901a706a111aa0b793dc9065f7b4ccb606d23571bf70",
+        "idle_w_before": 24.776699999999998,
+        "vram_mb_before_load": 1955.9765625,
+        "finished": "2026-11-27T17:50:11.127386+00:00",
+        "status": "interrupted",
+        "rows_written": 0
+      },
+      {
+        "model": "qwen3-14b",
+        "path": "D:/models/qwen3/Qwen3-14B-Q4_K_M.gguf",
+        "params_b": 14.8,
+        "rung": 3,
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5080",
+          "driver": "621.14",
+          "vram_total_mb": 16303.0
+        },
+        "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+        "started": "2026-11-28T01:40:38.841557+00:00",
+        "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+        "code_sha256": "e10d4bc9a8eef714d275de9f713bedd52b9dcbcce1efac30ae94cfb3146c4baa",
+        "rows_before": 2627,
+        "memory_guard_sha256": "e453bbedd3bfd2cc1f45bc6b678e3ca2358276cdf1b44a9332718ad716a511ee",
+        "idle_w_before": 16.9195,
+        "vram_mb_before_load": 1508.39453125,
+        "memory_stop": "Insufficient launch headroom for qwen3-14b (target < 90%)",
+        "finished": "2026-11-28T01:40:48.889658+00:00",
+        "status": "blocked",
+        "rows_written": 0
+      },
+      {
+        "model": "qwen3-14b",
+        "path": "D:/models/qwen3/Qwen3-14B-Q4_K_M.gguf",
+        "params_b": 14.8,
+        "rung": 3,
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5080",
+          "driver": "621.14",
+          "vram_total_mb": 16303.0
+        },
+        "host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+        "started": "2026-11-28T04:42:00.626009+00:00",
+        "git_commit": "ef9376abba2f343f08da3cb47fccf68e4dc25836",
+        "code_sha256": "e10d4bc9a8eef714d275de9f713bedd52b9dcbcce1efac30ae94cfb3146c4baa",
+        "rows_before": 2627,
+        "memory_guard_sha256": "e453bbedd3bfd2cc1f45bc6b678e3ca2358276cdf1b44a9332718ad716a511ee",
+        "idle_w_before": 23.581899999999997,
+        "vram_mb_before_load": 866.31640625,
+        "estimated_load_peak": {
+          "ram_percent": 88.25550842611108,
+          "vram_percent": 64.2523278343614
+        },
+        "load_s": 8.186081899999408,
+        "vram_mb_after_load": 10085.7890625,
+        "server_cmd": [
+          "D:/tools/llama.cpp/b12815/llama-server.exe",
+          "-m",
+          "D:/models/qwen3/Qwen3-14B-Q4_K_M.gguf",
+          "--port",
+          "8091",
+          "-c",
+          "4096",
+          "-ngl",
+          "999",
+          "--parallel",
+          "1",
+          "--no-webui"
+        ],
+        "finished": "2026-11-28T05:41:13.472363+00:00",
+        "status": "completed",
+        "rows_written": 10421
+      }
+    ]
+  },
+  "RQ1": {
+    "gap_by_dataset": {
+      "belebele": {
+        "gap": 0.34790123456790123,
+        "ci": [
+          0.33072801928954043,
+          0.3645749617795523
+        ]
+      },
+      "mmlu_prox": {
+        "gap": 0.281661600810537,
+        "ci": [
+          0.25197228952150214,
+          0.3113259439327012
+        ]
+      },
+      "mgsm": {
+        "gap": 0.24,
+        "ci": [
+          0.20077183514683514,
+          0.27976190476190477
+        ]
+      }
+    },
+    "gap_by_cell": {
+      "belebele:en": {
+        "gap": 0.21,
+        "ci": [
+          0.18086078329202346,
+          0.23903564150274675
+        ]
+      },
+      "belebele:id": {
+        "gap": 0.43555555555555553,
+        "ci": [
+          0.399551002880574,
+          0.4719228699327816
+        ]
+      },
+      "belebele:ja": {
+        "gap": 0.4177777777777778,
+        "ci": [
+          0.3825570275765663,
+          0.45382028428901744
+        ]
+      },
+      "belebele:ms": {
+        "gap": 0.39555555555555555,
+        "ci": [
+          0.35857872940347163,
+          0.4326241134751773
+        ]
+      },
+      "belebele:my": {
+        "gap": 0.41333333333333333,
+        "ci": [
+          0.3732315480457328,
+          0.4527032663920873
+        ]
+      },
+      "belebele:th": {
+        "gap": 0.3233333333333333,
+        "ci": [
+          0.28938463428512307,
+          0.35897508493771235
+        ]
+      },
+      "belebele:tl": {
+        "gap": 0.42444444444444446,
+        "ci": [
+          0.38906630330258135,
+          0.4587743729311554
+        ]
+      },
+      "belebele:vi": {
+        "gap": 0.2777777777777778,
+        "ci": [
+          0.2433906020558003,
+          0.3118646889520119
+        ]
+      },
+      "belebele:zh": {
+        "gap": 0.23333333333333334,
+        "ci": [
+          0.20319634703196346,
+          0.26286383472074204
+        ]
+      },
+      "mgsm:en": {
+        "gap": 0.164,
+        "ci": [
+          0.11538104089219332,
+          0.21586028233880655
+        ]
+      },
+      "mgsm:ja": {
+        "gap": 0.292,
+        "ci": [
+          0.23021514863580836,
+          0.3543307086614173
+        ]
+      },
+      "mgsm:th": {
+        "gap": 0.288,
+        "ci": [
+          0.22916477272727273,
+          0.3463035019455253
+        ]
+      },
+      "mgsm:zh": {
+        "gap": 0.216,
+        "ci": [
+          0.15702479338842976,
+          0.27450980392156865
+        ]
+      },
+      "mmlu_prox:en": {
+        "gap": 0.2553191489361702,
+        "ci": [
+          0.21363601182099634,
+          0.2986032975760405
+        ]
+      },
+      "mmlu_prox:id": {
+        "gap": 0.30243161094224924,
+        "ci": [
+          0.2607361963190184,
+          0.343977054076563
+        ]
+      },
+      "mmlu_prox:ja": {
+        "gap": 0.31155015197568386,
+        "ci": [
+          0.2684356204267709,
+          0.3539568345323741
+        ]
+      },
+      "mmlu_prox:th": {
+        "gap": 0.27203647416413373,
+        "ci": [
+          0.23006098965984043,
+          0.31393568147013784
+        ]
+      },
+      "mmlu_prox:vi": {
+        "gap": 0.2872340425531915,
+        "ci": [
+          0.24474395089954004,
+          0.3296004458598726
+        ]
+      },
+      "mmlu_prox:zh": {
+        "gap": 0.2613981762917933,
+        "ci": [
+          0.21870280600354247,
+          0.3041476363686089
+        ]
+      }
+    },
+    "H1a": {
+      "gaps_common_langs": {
+        "belebele": 0.2961111111111111,
+        "mmlu_prox": 0.2750759878419453,
+        "mgsm": 0.24
+      },
+      "mgsm_minus_belebele": -0.05611111111111111,
+      "ci": [
+        -0.10052053617367995,
+        -0.01200840521035974
+      ],
+      "p": 0.9927007299270073,
+      "ordering_holds": false
+    },
+    "H1b": {
+      "sea_minus_en_by_dataset": {
+        "belebele": 0.16833333333333336,
+        "mmlu_prox": 0.03191489361702132,
+        "mgsm": 0.12399999999999997
+      },
+      "mean": 0.10808274231678489,
+      "ci": [
+        0.08075818137020134,
+        0.13524874695216985
+      ],
+      "p": 9.999000099990002e-05
+    },
+    "H1c_exploratory": {
+      "spearman_rho": 0.20437714170537202,
+      "p": 6.851624588170975e-11,
+      "n": 1000
+    },
+    "gee_converged": true
+  },
+  "tau_star": {
+    "predictive": [
+      0.95,
+      0.95,
+      0.95,
+      0.95,
+      0.95
+    ],
+    "cascade": [
+      1.01,
+      1.01,
+      1.01,
+      1.01,
+      1.01
+    ]
+  },
+  "RQ2": {
+    "auroc_predictive": 0.7273963643549135,
+    "ci_predictive": [
+      0.7150235205653999,
+      0.7397879745402715
+    ],
+    "auroc_heuristic": 0.7316747842883781,
+    "ci_heuristic": [
+      0.719479681511462,
+      0.7439634316384958
+    ],
+    "diff": -0.004278419933464561,
+    "ci_diff": [
+      -0.01300921748841929,
+      0.0046677883367390715
+    ],
+    "p_above_chance": 9.999000099990002e-05,
+    "p_diff_ge_0.03": 1.0,
+    "H2_p": 1.0,
+    "confidence_auroc_small": {
+      "belebele": {
+        "auroc": 0.6816241968257455,
+        "ci": [
+          0.6668743367026964,
+          0.6959589774524434
+        ]
+      },
+      "mmlu_prox": {
+        "auroc": 0.6130355053346125,
+        "ci": [
+          0.5830447070360308,
+          0.6397277826484044
+        ]
+      },
+      "mgsm": {
+        "auroc": 0.7411350813143047,
+        "ci": [
+          0.7022503548765848,
+          0.7774453956235482
+        ]
+      }
+    },
+    "H2b": {
+      "prox_minus_belebele": -0.068588691491133,
+      "ci": [
+        -0.10097737447388234,
+        -0.03872156111503452
+      ],
+      "p": 0.0004997501249375312
+    },
+    "by_lang": {
+      "en": {
+        "auroc_predictive": 0.7609450066822671,
+        "auroc_heuristic": 0.7261034434789521,
+        "auroc_confidence": 0.6432302922808638
+      },
+      "zh": {
+        "auroc_predictive": 0.756740780990704,
+        "auroc_heuristic": 0.7075384645509328,
+        "auroc_confidence": 0.6664635131364458
+      },
+      "ja": {
+        "auroc_predictive": 0.7008955480926548,
+        "auroc_heuristic": 0.670935185783174,
+        "auroc_confidence": 0.5297941961594764
+      },
+      "id": {
+        "auroc_predictive": 0.6915820624058918,
+        "auroc_heuristic": 0.644811187143134,
+        "auroc_confidence": 0.6754625281393026
+      },
+      "th": {
+        "auroc_predictive": 0.7265316205533596,
+        "auroc_heuristic": 0.6937363615777339,
+        "auroc_confidence": 0.6080523303689065
+      },
+      "vi": {
+        "auroc_predictive": 0.7484171643711318,
+        "auroc_heuristic": 0.7069680317989139,
+        "auroc_confidence": 0.6512208995246414
+      },
+      "tl": {
+        "auroc_predictive": 0.5598478712540057,
+        "auroc_heuristic": 0.46891019675116585,
+        "auroc_confidence": 0.6570714210253599
+      },
+      "ms": {
+        "auroc_predictive": 0.567080653142009,
+        "auroc_heuristic": 0.4704477981197427,
+        "auroc_confidence": 0.6448342404750124
+      },
+      "my": {
+        "auroc_predictive": 0.5110948941223036,
+        "auroc_heuristic": 0.4437926726697011,
+        "auroc_confidence": 0.5269951019196517
+      }
+    }
+  },
+  "RQ3": {
+    "acc_diff_vs_largest": -0.0054414469650521154,
+    "ci": [
+      -0.007844603617293666,
+      -0.0031225300415478425
+    ],
+    "p_noninferior": 9.999000099990002e-05,
+    "gpu_time_saving": 0.05346902132043896,
+    "ci_saving": [
+      0.04359641797371029,
+      0.06393440466813569
+    ],
+    "mcnemar_p": 1.2809373715896347e-09,
+    "saving_meets_30pct": false,
+    "H3b": {
+      "vs_random_matched": {
+        "diff": 0.004229607719232099,
+        "ci": [
+          0.001871046381337041,
+          0.00655048023709698
+        ],
+        "p": 0.0006999300069993001
+      },
+      "vs_cascade_cost_matched": {
+        "tau": 0.39,
+        "cascade_cost_s": 0.32478337990496814,
+        "diff": 0.18186695278969958,
+        "ci": [
+          0.17134102488699832,
+          0.19218315359026256
+        ],
+        "p": 9.999000099990002e-05
+      }
+    }
+  },
+  "primary": {
+    "H1a": {
+      "p": 0.9927007299270073,
+      "p_holm": 1.0,
+      "reject_h0": false,
+      "supported": false
+    },
+    "H1b": {
+      "p": 9.999000099990002e-05,
+      "p_holm": 0.00039996000399960006,
+      "reject_h0": true,
+      "supported": true
+    },
+    "H2": {
+      "p": 1.0,
+      "p_holm": 1.0,
+      "reject_h0": false,
+      "supported": false
+    },
+    "H3": {
+      "p": 9.999000099990002e-05,
+      "p_holm": 0.00039996000399960006,
+      "reject_h0": true,
+      "supported": false
+    }
+  },
+  "sensitivity_no_reference_steps": {
+    "auroc_predictive": 0.7251960334150793,
+    "ci_auroc": [
+      0.7128840342611804,
+      0.7375524165267933
+    ],
+    "auroc_gain_vs_heuristic": -0.006478750873298744,
+    "ci_auroc_gain": [
+      -0.015050328725983313,
+      0.002271966175312654
+    ],
+    "accuracy": 0.7351318209687309,
+    "accuracy_diff_vs_largest": -0.005748007357449418,
+    "ci_accuracy_diff": [
+      -0.008147277849005978,
+      -0.0034975633724273554
+    ],
+    "mean_cost_s": 0.32723247822655993,
+    "gpu_time_saving": 0.04850954700258203,
+    "ci_saving": [
+      0.03973959062719213,
+      0.057818527391017234
+    ],
+    "mgsm_accuracy": 0.885,
+    "mgsm_accuracy_with_reference_steps": 0.89,
+    "tau_star": [
+      0.95,
+      0.95,
+      0.95,
+      0.95,
+      0.95
+    ]
+  }
+}
