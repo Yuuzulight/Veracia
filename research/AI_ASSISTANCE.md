@@ -10,7 +10,7 @@ the design and every deviation, and is solely responsible for all scientific cla
 
 | Tool | Provider | Used | Main role |
 |---|---|---|---|
-| Claude Code | Anthropic | 27–28 Nov 2026 | Literature search, study design drafts, code, pre-publication review and revision |
+| Claude Code | Anthropic | 27–29 Nov 2026 | Literature search, study design drafts, code, pre-publication review and revision, scoring-amendment rescoring and amended analysis |
 | Antigravity | Google DeepMind (Gemini) | 28 Nov 2026 | Live benchmark monitoring, review of this file |
 | Codex | OpenAI | from 28 Nov 2026 | Run auditing and recovery, analysis, results and manuscript drafting, application materials |
 
@@ -70,6 +70,13 @@ Aurora Ong, independent researcher.
   saving without the first 14B session, and each policy's difference from 14B with confidence intervals.
   The script checks that it reproduces the primary results. In `analyse.py`, only the Pareto figure's
   labels and time units changed; a full rerun reproduced every other analysis output exactly.
+- **Claude Code (scoring amendment, 2026-11-29):** after the author decided on letter-restricted scoring and
+  recorded the amendment in `DECISIONS.md`, wrote `scripts/rescore_mcq.py` and ran it under the memory guard.
+  It rescored the 2,527 format-failure items across the four models; a seeded 50-item check per model
+  reproduced all 200 original predictions. For the 14B run the author raised the launch admission limit from
+  90% to 92% (stop line 92% and 95% ceiling unchanged); its peak was 72% RAM. Claude Code then merged the
+  results into `results/amended_raw/`, ran the amended analysis and supplementary analysis into
+  `results/amended/`, and redrew the policy and Pareto figures from them. The original results are unchanged.
 
 ### Writing
 - **Claude Code:** drafted the first non-results sections of `paper/main.tex` (Introduction, Related Work,
@@ -84,7 +91,7 @@ Aurora Ong, independent researcher.
   policy figure (`paper/draw_veracia_figures.py`), table placement and a shorter abstract. At the author's
   request it committed the study code and results.
 - **Author:** directed each revision and decided what to keep, then rewrote the abstract, motivation, results
-  framing and conclusion, and wrote the AI-assistance statement.
+  framing and conclusion, wrote the AI-assistance statement, and updated the paper with the amended results.
 
 ## How AI output was checked
 

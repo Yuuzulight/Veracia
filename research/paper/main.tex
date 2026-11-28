@@ -21,24 +21,24 @@
 
 \begin{abstract}
 We test whether solo developers and small teams can save model-call time by routing among open
-models on an RTX 5080. Four 4-bit Qwen3 sizes answer 13{,}048 items in nine languages. Without
-reference-solution step counts, the router saves 5.0\% of model-call time and scores 73.46\%
-versus 74.03\% for 14B alone. This post hoc saving comes mostly from maths items. The original
-analysis saves 5.7\%, meets the 2-point accuracy margin and falls short of the 30\% target.
-At the selected settings, a post hoc comparison finds the language-by-task rule 0.44 percentage
-points more accurate and faster per call than the original router. The policies used different
-tuning constraints. The predictor matched the language-by-task baseline for 1.7B correctness
-(0.750 AUROC for both). Separately measured CPU embedding time offsets the call-time saving in
-an additive estimate. Southeast Asian languages have a larger model-size gap than English in
-aggregate, with variation across languages and datasets. Multiple-choice format failures limit
-the original results. A letter-restricted rerun is pending.
+models on one RTX 5080. Four 4-bit Qwen3 sizes answer 13{,}048 items in nine languages. In a post
+hoc analysis under amended scoring, the router without reference-solution step counts saves 4.9\%
+of model-call time and scores 73.51\% versus 74.09\% for 14B alone. Maths items account for most
+of the saving. With the original feature set, the router saves 5.3\%, meets the 2-point accuracy
+margin and falls short of the 30\% target. At the selected settings, the language-by-task rule is
+0.44 percentage points more accurate and faster per call in a post hoc comparison. The policies
+used different tuning constraints. In an additive estimate, CPU embedding time offsets the predictive
+router's call-time saving. The router's predictor and language-by-task baseline achieve
+0.727 and 0.732 AUROC for 1.7B correctness. The Southeast Asian model-size gap exceeds the English
+gap on average and varies across languages and datasets. All four primary verdicts hold after
+rescoring, and post-generation confidence now shows the task difference predicted by H2b.
 \end{abstract}
 
 \noindent\fbox{\parbox{\dimexpr\columnwidth-2\fboxsep-2\fboxrule}{\small
 \textbf{Independent research report.} The author approved a dated study plan on 27 November 2026,
 before full data collection. The plan was recorded in the project repository, not in an external registry.
-Code, plan and logs: \url{https://github.com/Yuuzulight/Veracia}, directories \texttt{research/} and
-\texttt{veracia/plugins/slm\_routing/}, commit \texttt{a2bdcda}. The author has no institutional affiliation. This report has not been peer reviewed.}}
+Code, plan and logs: \url{https://github.com/Yuuzulight/Veracia}. The original run is documented
+at \texttt{a2bdcda}; amended results are under \texttt{research/results/amended/} at \texttt{68a0ddb}. The author has no institutional affiliation. This report has not been peer reviewed.}}
 
 \section{Introduction}
 This study starts with a practical problem: when can a smaller local model handle a request well
@@ -115,7 +115,8 @@ $\hat p_k(x)=P(\text{model }k\text{ correct}\mid x)$. Inputs are a multilingual 
 The approved primary specification includes step counts from the GSM8K reference solutions of MGSM items.
 A new request has no reference solution, so a deployed router could not use this feature. On 28 November 2026,
 after data collection had begun, the author approved an additional analysis without the counts. We report it
-as post hoc; the primary specification and Holm family are unchanged.
+as post hoc. The scoring amendment changes multiple-choice predictions and confidence for
+format failures while keeping the primary feature set and Holm family fixed.
 The router chooses the smallest model whose estimate is at least $\tau$ and sends the request
 straight to 14B if none qualifies (Figure~\ref{fig:router-decision}). A threshold of 0.95 requires
 an estimated probability of correctness of at least 95\% for a smaller model. We compare it with:
@@ -172,32 +173,34 @@ Task and answer format still vary together: both non-maths sets use multiple cho
 generative set is maths. MGSM step counts come from the corresponding GSM8K reference solutions
 \citep{cobbe2021gsm8k}.
 \paragraph{Inference.} llama.cpp server (build b12815), greedy decoding, fixed seed, 4{,}096-token context, one
-model resident at a time, on an RTX 5080 (16\,GB, driver 621.14), Ryzen 7 5800X, 32\,GB RAM, Windows 11. Multiple-choice
-answers use the highest-scoring valid option letter among the 20 returned first-token log-probabilities.
-If none of the 20 is a valid letter, the item is scored wrong as a format failure. MGSM uses step-by-step generation
+model resident at a time, on an RTX 5080 (16\,GB, driver 621.14), Ryzen 7 5800X, 32\,GB RAM, Windows 11. The original
+multiple-choice protocol chose the highest-scoring valid option letter from the 20 returned first-token
+log-probabilities and marked items without one wrong. The amended protocol rescored those failures
+with the same prompts, models, context, server build and seed, restricting first-token scoring to the
+valid letters. Confidence for rescored items was renormalised over all valid letters. Other items retain
+their original confidence, which was renormalised over the valid letters returned in the top 20. MGSM uses step-by-step generation
 (maximum 1{,}024 tokens) followed by number extraction.
 
 \section{Results}
 \label{sec:results}
 All four models completed the 13{,}048-item benchmark. Each model also completed three timing
-passes on 201 matched items, with no prediction changes relative to its full run.
+passes on 201 matched items, with no prediction changes relative to the original full runs.
 Mean model-call time over the full benchmark was 116, 165, 258 and 344\,ms per item for 1.7B, 4B,
 8B and 14B. The timing subset has 67 items per task, so maths items, which are slow to generate, make up
 a third of it, compared with 7.7\% of the full benchmark. Its means were 398, 565, 885 and 1{,}193\,ms.
 All routing results use the full benchmark.
 
-\paragraph{Routing quality and cost (H3).} With reference-solution step counts removed,
-the router saves 5.0\% of model-call time (95\% CI 4.2 to 6.0\%) and scores 73.46\%,
-against 74.03\% for 14B alone (difference $-0.57$ percentage points, 95\% CI $-0.81$ to
-$-0.35$). This post hoc result uses inputs available before generation and needs independent
-validation. It does not determine H3.
+\paragraph{Routing quality and cost (H3).} Under amended scoring, removing the reference-solution
+step counts gives a post hoc model-call time saving of 4.9\% (95\% CI 4.0 to 5.8\%). Accuracy is
+73.51\% versus 74.09\% for 14B alone (difference $-0.57$ percentage points, 95\% CI $-0.81$ to
+$-0.35$). This analysis uses features available before generation and does not determine H3.
 
-In the originally specified analysis the router saves 5.7\% (95\% CI 4.7 to 6.8\%) and scores
-73.49\% (Table~\ref{tab:policies}). The accuracy difference of $-0.54$ points (95\% CI $-0.78$
-to $-0.31$) meets the 2-point non-inferiority margin (Holm-adjusted $p<0.001$). The saving falls
-short of the 30\% target, so the original H3 verdict is unsupported. All five folds selected
-$\tau=0.95$ and the policy sent 89.6\% of items to 14B. The tight training criterion limits the
-scope for savings, and the predictor offers little pooled discrimination beyond knowing the
+With the original feature specification and amended scoring, the router saves 5.3\% (95\% CI
+4.4 to 6.4\%) and scores 73.54\% (Table~\ref{tab:policies}). The accuracy difference of $-0.54$
+points (95\% CI $-0.78$ to $-0.31$) meets the 2-point non-inferiority margin (Holm-adjusted
+$p<0.001$). The saving falls short of 30\%, so H3 remains unsupported. All five folds selected
+$\tau=0.95$, and the policy sent 90.1\% of items to 14B. The tight training criterion limits the
+scope for savings, and the predictor offers no clear pooled discrimination gain over knowing the
 language and task (H2).
 
 \begin{table}[t]
@@ -207,11 +210,11 @@ language and task (H2).
 \toprule
 Policy & Acc. (\%) & Time (ms) \\
 \midrule
-14B alone & 74.03 & 343.9 \\
-Predictive router & 73.49 & 324.4 \\
-Language-by-task rule & 73.93 & 302.7 \\
-Confidence cascade (fallback) & 74.03 & 883.8 \\
-Matched random routing & 72.95 & 331.3 \\
+14B alone & 74.09 & 343.9 \\
+Predictive router & 73.54 & 325.5 \\
+Language-by-task rule & 73.98 & 302.7 \\
+Confidence cascade (fallback) & 74.09 & 883.8 \\
+Matched random routing & 73.12 & 331.8 \\
 \bottomrule
 \end{tabular}
 \caption{Accuracy and mean model-call time per item in offline replay. Matched random routing
@@ -222,9 +225,9 @@ fallback, which runs all four models.}
 
 \paragraph{Where the savings come from.} MGSM has 1{,}000 of the 13{,}048 items but accounts for
 73.7\% of 14B model-call time, because maths answers are generated while a multiple-choice answer
-needs one token. MGSM supplied 87.5\% of the saving without reference steps, 89\% of the original router's
+needs one token. MGSM supplied 87.6\% of the saving without reference steps, 89\% of the primary router's
 saving and all of the language-by-task rule's saving. The rule sends some MGSM cells to 8B and scores 88.1\% on MGSM, against 89.5\% for 14B.
-On MMLU-ProX-Lite the router saved almost no time (0.2\% of its saving). The time comparisons
+On MMLU-ProX-Lite the router saved almost no time (0.1\% of its saving). The time comparisons
 therefore mainly reflect routing on maths items in four languages (en, zh, ja, th).
 
 \begin{figure}[t]
@@ -238,33 +241,33 @@ single models. The oracle is a hindsight reference.}
 \end{figure}
 
 \paragraph{Comparison policies (H3b).} The predictive router exceeded matched random routing by
-0.54 points (95\% CI $0.31$ to $0.78$). No confidence threshold kept training-fold accuracy within
+0.42 points (95\% CI $0.19$ to $0.66$). No confidence threshold kept training-fold accuracy within
 1 point of 14B, so in every fold the cascade fell back to running all four models and keeping
-the 14B answer. Its value in Table~\ref{tab:policies} (74.03\% at 883.8\,ms) is that
+the 14B answer. Its value in Table~\ref{tab:policies} (74.09\% at 883.8\,ms) is that
 fallback, not a working escalation policy. At the cascade threshold whose mean time was closest to
-the router's (324.7 versus 324.4\,ms, chosen post hoc on the test results), the predictive router
+the router's (324.8 versus 325.5\,ms, chosen post hoc on the test results), the predictive router
 scored 18.2 points higher (95\% CI 17.1 to 19.2).
 
 The language-by-task rule was more accurate and had lower mean model-call time at the
 selected settings. In a post hoc paired comparison on the same held-out items (10{,}000
-source-group bootstrap resamples), rule minus original predictive router was $+0.44$
-percentage points (95\% CI $+0.19$ to $+0.69$) and
-$-21.6$\,ms per item (95\% CI $-28.2$ to $-15.3$).
+source-group bootstrap resamples), rule minus predictive router was $+0.44$
+percentage points (95\% CI $+0.20$ to $+0.68$) and
+$-22.8$\,ms per item (95\% CI $-29.4$ to $-16.6$).
 These operating points were tuned differently: the rule allows a 2-point loss per training cell,
 and threshold selection for the router allows a 1-point loss overall. The rule's curve lies
 above the router's over most of the shared time range (Figure~\ref{fig:pareto}). These results
 describe this configuration. A comparison under identical tuning constraints would test
 whether the advantage persists.
 
-The hindsight oracle achieved 82.9\% accuracy at 57.7\% less model-call time than 14B alone
-(74.0\%). This shows that the models solve different items. The oracle already knows each
+The hindsight oracle achieved 83.7\% accuracy at 57.7\% less model-call time than 14B alone
+(74.1\%). This shows that the models solve different items. The oracle already knows each
 answer's correctness and serves as a reference for the room both implemented policies leave.
 
-\paragraph{Routing overhead.} The router saved 19.6\,ms per item in model calls.
+\paragraph{Routing overhead.} The router saved 18.4\,ms per item in model calls.
 The separately measured CPU embedding pass averaged 27.6\,ms per item at batch size 32.
 Per-item time at batch size 1 is usually higher, so this is likely an underestimate.
 The approved plan added embedding time to the router's cost. Doing so gives an estimate of
-352.0\,ms for the predictive router versus 343.9\,ms for 14B alone, so the router would be slower.
+353.1\,ms for the predictive router versus 343.9\,ms for 14B alone, so the router would be slower.
 The estimate assumes sequential execution and excludes
 other routing and serving overhead. Actual end-to-end latency was not measured.
 A features-only router needs no embedding (Appendix~\ref{app:planned}).
@@ -279,43 +282,40 @@ confidence cascade is omitted: its selected value is the 14B answer at +539.9\,m
 \end{figure}
 
 \paragraph{Gaps by task and language (H1a and H1b).} For the four languages shared across
-tasks, the 14B--1.7B gap was 30.3, 32.4, 24.0 points on Belebele, MMLU-ProX-Lite and MGSM,
-respectively. The maths gap was smaller than the reading gap, the reverse of the predicted order
-(MGSM minus Belebele $-6.3$ points, 95\% CI $-10.7$ to $-1.9$; Holm-adjusted $p=1.0$), so H1a was
-unsupported. Across the prespecified cells, the mean gap for Southeast Asian
-languages exceeded the English gap by 9.82 points (95\% CI $7.11$ to $12.51$,
-Holm-adjusted $p<0.001$), supporting H1b. The estimate weights the three dataset contrasts equally:
-16.87 points on Belebele, 0.20 on MMLU-ProX-Lite,
-and 12.40 on MGSM, where Thai is the only Southeast Asian language.
-Table~\ref{tab:language-gap} shows all measured cells.
+tasks, the 14B--1.7B gap was 29.6 points on Belebele, 27.5 on MMLU-ProX-Lite and 24.0 on MGSM.
+The full order reverses the prediction of H1a (MGSM minus Belebele $-5.6$ points, 95\% CI $-10.1$
+to $-1.2$, Holm-adjusted $p=1.0$). The mean Southeast Asian gap exceeded the English gap by 10.81
+points (95\% CI $8.08$ to $13.52$, Holm-adjusted $p<0.001$), supporting H1b. The estimate weights
+the three dataset contrasts equally: 16.83 points on Belebele, 3.19 on MMLU-ProX-Lite and 12.40 on
+MGSM, where Thai is the only Southeast Asian language.
 
-H1b compares Southeast Asian languages with English in aggregate. The result varies by
-dataset and does not establish a uniform regional pattern. English had the smallest gap on Belebele and MGSM. Japanese,
-which is not Southeast Asian, had the largest gap on MMLU-ProX-Lite and MGSM. In the GEE model
-(Appendix~\ref{app:planned}), the size-by-language interaction relative to English was largest for
-Japanese (0.68 log-odds) and was not distinguishable from zero for Vietnamese (0.11, $p=0.20$),
-Burmese (0.24, $p=0.055$) or Chinese (0.02, $p=0.80$). These are log-odds contrasts. The raw
-Burmese gap was 41.3 points, with 1.7B near chance. The H1c step-count correlation on MGSM was
-$\rho=0.20$ (1{,}000 items in 250 source groups; the item-level $p$-value ignores this clustering).
+English had the smallest raw gap in every dataset. In the GEE model (Appendix~\ref{app:planned}),
+the size-by-language interaction relative to English was largest for Indonesian (0.68 log-odds).
+The interactions for Vietnamese (0.17, $p=0.047$) and Burmese (0.25, $p=0.038$) now differ from
+zero at the nominal 0.05 level. Chinese (0.04, $p=0.61$) was the only language whose interaction
+did not. Japanese (0.58) had an interaction as large as most Southeast Asian languages and the
+largest raw gap on both MMLU-ProX-Lite and MGSM. Together, these results show that a larger gap
+than English is common in the Southeast Asian languages tested and can also occur outside the
+region. The raw Burmese gap was 41.3 points on Belebele, with 1.7B near chance. The H1c step-count
+correlation on MGSM was $\rho=0.20$ (1{,}000 items in 250 source groups; the item-level $p$-value
+ignores this clustering).
 
-\paragraph{Format failures.} The 1.7B model returned no valid option letter for 35.5\% of
-MMLU-ProX-Lite items and the 8B model for 25.2\%, against 0.5\% for 4B and 0.8\% for 14B.
-For 1.7B the rate ranged from 0.3\% in Indonesian to 59.4\% in Thai (Table~\ref{tab:language-gap}).
-On Belebele only 1.7B failed, on 1.0\% of items. These failures explain why 8B scores below 4B on
-MMLU-ProX-Lite, and they enlarge the MMLU-ProX-Lite gaps. Crediting unanswered items at chance
-(one over the number of options; post hoc) lowers the English MMLU-ProX-Lite gap from 30.9 to 26.5
-points and the Japanese gap from 36.6 to 31.3. H1b becomes 10.50 points (95\% CI 7.79 to 13.17).
-Chance credit is a sensitivity check and does not recover the models' forced choices.
+\paragraph{Format failures.} Under the original scoring, 35.5\% of 1.7B and 25.2\% of 8B
+MMLU-ProX-Lite responses had no valid letter in the top 20, versus 0.5\% for 4B and 0.8\% for 14B.
+Table~\ref{tab:language-gap} retains selected original failure rates. Letter restriction yielded
+a prediction for every rescored item. On the original failure items, 1.7B scored 11.6\% and 8B
+10.6\%, near chance. The missing letters therefore rarely concealed correct choices. The 8B
+model still trailed 4B on MMLU-ProX-Lite in every language, including English (33.9\% versus 40.6\%).
+The format failures alone cannot account for that ordering.
 
-\paragraph{Scoring amendment.} The author chose letter-restricted scoring for the amended primary
-analysis because the original failures mix answer-format compliance with knowledge and reasoning.
-The planned rerun evaluates all four models with the same valid answer choices, restricting
-multiple-choice scoring to those letters. The original predictions and analysis are retained.
-The dated amendment is to be recorded before the rerun starts. Only multiple-choice
-scoring changes. Hypotheses, margins, grouped folds and seed stay fixed. The rerun will use the
-same memory guard. This draft reports the original decisions (H1a unsupported, H1b supported,
-H2 unsupported and H3 unsupported). Amended decisions are pending and will be reported next to
-the originals, with any changes identified explicitly.
+\paragraph{Scoring amendment.} The author recorded the amendment before seeing any rescored output.
+For each of the four models, we rescored only the failures, 2{,}527 model--item pairs in total.
+The original prediction already used the highest-scoring valid letter whenever one appeared in the
+top 20. All 200 checks on previously answered items (50 per model) reproduced their original
+predictions. The amended analysis retains the original timings, energy, MGSM results and all
+other predictions, plus the original hypotheses, margins, grouped folds and seed. H1a, H2 and H3
+were unsupported under both scoring protocols, and H1b was supported under both. H2b changed
+from unsupported under the original scoring to supported under the amendment.
 
 \begin{table*}[t]
 \centering
@@ -324,39 +324,37 @@ the originals, with any changes identified explicitly.
 \toprule
 Dataset & EN & ZH & JA & ID & TH & VI & TL & MS & MY \\
 \midrule
-Belebele & 21.1 & 23.4 & 43.3 & 43.6 & 33.2 & 27.8 & 42.4 & 39.6 & 41.3 \\
-MMLU-ProX-Lite & 30.9 & 29.8 & 36.6 & 30.2 & 32.5 & 30.4 & --- & --- & --- \\
+Belebele & 21.0 & 23.3 & 41.8 & 43.6 & 32.3 & 27.8 & 42.4 & 39.6 & 41.3 \\
+MMLU-ProX-Lite & 25.5 & 26.1 & 31.2 & 30.2 & 27.2 & 28.7 & --- & --- & --- \\
 MGSM & 16.4 & 21.6 & 29.2 & --- & 28.8 & --- & --- & --- & --- \\
 \midrule
-\multicolumn{10}{@{}l}{\textit{No valid answer letter (\% of items)}} \\
+\multicolumn{10}{@{}l}{\textit{Original scoring: no valid answer letter (\% of items)}} \\
 MMLU-ProX-Lite, 1.7B & 43.3 & 47.1 & 51.8 & 0.3 & 59.4 & 11.2 & --- & --- & --- \\
 MMLU-ProX-Lite, 8B & 25.1 & 48.9 & 33.3 & 0.2 & 43.3 & 0.2 & --- & --- & --- \\
 Belebele, 1.7B & 0.6 & 0.2 & 5.8 & 0.0 & 2.7 & 0.0 & 0.0 & 0.0 & 0.0 \\
 \bottomrule
 \end{tabular}
-\caption{Top: 14B minus 1.7B accuracy in percentage points by dataset and language.
-Bottom: format-failure rates, scored as wrong. Other model and dataset combinations stayed at or below 2.3\%.
+\caption{Top: amended 14B minus 1.7B accuracy in percentage points by dataset and language.
+Bottom: selected failure rates under the original scoring. Letter restriction resolved the
+missing predictions. Other original model-by-dataset-by-language failure rates stayed at or below 2.3\%.
 Dashes indicate that the language was absent from the evaluated dataset subset.}
 \label{tab:language-gap}
 \end{table*}
 
-\paragraph{Predicting small-model sufficiency (H2).} Pooled out-of-fold AUROC for 1.7B correctness was
-0.7500 for the router's predictor and 0.7503 for the cell-accuracy baseline.
-Their difference was $-0.0003$ (95\% CI $-0.0090$ to $0.0085$), short of the
-0.03 uplift target (Holm-adjusted $p=1.0$). Without MGSM reference step counts, AUROC
-was 0.748. Pooled AUROC mostly reflects differences between cells. Within single languages, the
-predictor's AUROC was 0.69 to 0.79 for the six languages that appear in several datasets, but 0.56
-for Tagalog and Malay and 0.51 for Burmese, which appear only in Belebele.
+\paragraph{Predicting small-model sufficiency (H2).} Pooled out-of-fold AUROC for 1.7B correctness
+was 0.7274 for the router's predictor and 0.7317 for the cell-accuracy baseline. Their difference
+was $-0.0043$ (95\% CI $-0.0130$ to $0.0047$), short of the 0.03 uplift target (Holm-adjusted
+$p=1.0$). Without MGSM reference step counts, AUROC was 0.725. Within the six languages that
+appear in several datasets, the predictor's AUROC ranged from 0.69 to 0.76. It was 0.56 for
+Tagalog, 0.57 for Malay and 0.51 for Burmese, which appear only in Belebele.
 
-\paragraph{Post-generation confidence (H2b).} Over all items, confidence predicted 1.7B correctness with AUROC
-0.688 on Belebele, 0.750 on MMLU-ProX-Lite,
-and 0.741 on MGSM. The MMLU-ProX-Lite minus Belebele difference
-was 0.063 (95\% CI 0.039 to 0.086), opposite the hypothesised direction. Format failures drive this:
-an unanswered item gets zero confidence and is always wrong. On answered items only (post hoc), AUROC was
-0.681 on Belebele and 0.577 on MMLU-ProX-Lite (difference $-0.104$, 95\% CI $-0.137$ to $-0.072$).
-That is the direction H2b predicted, and it matches \citet{hossen2026whopays}, who score only the answer
-letters. This secondary analysis measures correctness of the small model.
-\citet{hossen2026whopays} measure whether escalation corrects its errors.
+\paragraph{Post-generation confidence (H2b).} With amended scoring, confidence predicted 1.7B
+correctness with AUROC 0.682 on Belebele, 0.613 on MMLU-ProX-Lite and 0.741 on MGSM. The MMLU-ProX-Lite
+minus Belebele difference was $-0.069$ (95\% CI $-0.101$ to $-0.039$), supporting H2b. Under the
+original scoring the difference was $+0.063$ (95\% CI $0.039$ to $0.086$). That protocol assigned
+zero confidence to a format failure, which it always scored wrong. The amended result concerns
+small-model correctness. \citet{hossen2026whopays} instead measure whether escalation corrects
+the small model's errors.
 
 \section{Limitations}
 The comparison covers one Qwen3 family, one quantisation, one workstation and greedy decoding with one seed.
@@ -366,10 +364,11 @@ with Thai as the only Southeast Asian language in the MGSM subset and three Sout
 represented only in Belebele. Dataset and answer format vary together in the task comparison. Pretraining
 exposure to MMLU- or GSM8K-derived items could affect measured accuracy.
 
-The multiple-choice protocol scores an item wrong when no valid letter is among the top 20 first-token
-log-probabilities. This caused frequent failures for 1.7B and 8B on MMLU-ProX-Lite, so their accuracies there
-mix knowledge with format compliance. The planned rerun uses letter-restricted scoring, as in \citet{hossen2026whopays}, to address
-this format issue. The router also uses benchmark
+The amendment addresses missing multiple-choice answers by restricting scoring to valid letters,
+as in \citet{hossen2026whopays}. The amended confidence scores still combine renormalisation over
+all valid letters on rescored items with renormalisation over the returned valid letters on the
+remaining items. The timing results use the original requests and do not include the cost of letter
+restriction. The router also uses benchmark
 metadata such as task, language and category, which a service would need to supply or infer. Offline replay
 does not capture concurrent requests, batching or the cost of switching models when they cannot all stay
 resident.
@@ -379,9 +378,9 @@ Host-memory limits interrupted three runs, which were resumed: 14B after 2{,}627
 idle baseline is unavailable. Its calls were slower than the resumed session's (MGSM 3{,}551 versus
 3{,}245\,ms, MMLU-ProX-Lite 94 versus 82\,ms, Belebele 110 versus 103\,ms), and the first 8B session was
 slower on MGSM (2{,}731 versus 2{,}537\,ms). Excluding the 2{,}627 items timed in the first 14B session gives a router saving of
-5.5\% (95\% CI 4.4 to 6.6\%) instead of 5.7\%. The runner code changed between sessions, and each session's
+5.3\% (95\% CI 4.2 to 6.5\%) under the amended analysis. The runner code changed between sessions, and each session's
 metadata records its code hash. The execution log records that the inference command, prompts, seed, context
-and item order stayed fixed, and the three timing passes reproduced every full-run prediction.
+and item order stayed fixed, and the three timing passes reproduced every original full-run prediction.
 
 \section{Conclusion}
 If you run open models locally, start by benchmarking them on the languages and tasks you
@@ -391,9 +390,8 @@ for every language and task cell where it makes that choice.
 
 In this study most of the time saving came from maths items with long generated answers.
 Routing saved little on the one-token multiple-choice calls, where even modest routing
-overhead can absorb the gain. The next tests are a letter-restricted evaluation of the original
-multiple-choice tasks, a rule-versus-router comparison under common tuning constraints and a
-live serving benchmark that measures the complete cost of routing.
+overhead can absorb the gain. The next tests are a rule-versus-router comparison under common tuning constraints
+and a live serving benchmark that measures the complete cost of routing.
 
 \section*{AI Assistance}
 I set the research question, scope and constraints. Claude did the initial literature search and drafted
@@ -402,7 +400,9 @@ ran the hardware. Claude wrote the code, and I reviewed all of it. Antigravity a
 Codex also audited and resumed the interrupted runs, ran the analyses, and drafted the results and abstract.
 I independently recomputed the results and checked every citation. Claude reviewed the paper and helped
 revise it twice. I then rewrote the abstract, motivation, results framing and conclusion, and added the
-rule-versus-router comparison. I am responsible for all claims in this paper. The repository records each
+rule-versus-router comparison. After I decided on and recorded the scoring amendment, Claude implemented
+and ran the letter-restricted rescoring and the amended analysis, and redrew the figures from it. I updated
+the paper with the amended results. I am responsible for all claims in this paper. The repository records each
 assistant's contributions in \texttt{research/AI\_ASSISTANCE.md}.
 
 \bibliography{refs}
@@ -424,11 +424,11 @@ All feature-based variants include the MGSM reference step counts.
 \toprule
 Variant & Acc.\,\% & ms & AUROC & Save\,\% \\
 \midrule
-Emb.\ + features & 73.49 & 324.4 & 0.750 & 5.7 \\
-Features only & 73.16 & 286.0 & 0.761 & 16.8 \\
-Embedding only & 73.54 & 337.7 & 0.706 & 1.8 \\
-Embedding, $k$NN & 73.38 & 309.4 & 0.720 & 10.0 \\
-Emb.\ + feat., 2 models & 73.43 & 319.3 & 0.750 & 7.2 \\
+Emb.\ + features & 73.54 & 325.5 & 0.727 & 5.3 \\
+Features only & 73.31 & 285.7 & 0.741 & 16.9 \\
+Embedding only & 73.44 & 337.9 & 0.686 & 1.7 \\
+Embedding, $k$NN & 73.44 & 308.2 & 0.696 & 10.4 \\
+Emb.\ + feat., 2 models & 73.44 & 318.3 & 0.727 & 7.4 \\
 \bottomrule
 \end{tabular}
 \caption{Router ablations: logistic regression on the four-model ladder unless stated; 2 models means
@@ -438,7 +438,8 @@ relative to 14B model-call time, without embedding time.}
 \end{table}
 
 \paragraph{Leave one language out.} Table~\ref{tab:lolo} trains the router without the test
-language and compares it with the primary router on the same items.
+language and compares it with the primary router on the same items. The largest accuracy drop
+was 1.4 points for Burmese.
 
 \begin{table}[!ht]
 \centering
@@ -450,15 +451,15 @@ language and compares it with the primary router on the same items.
 \cmidrule(lr){2-4}\cmidrule(l){5-7}
 Lang. & LOLO & In & 14B & LOLO & In & 14B \\
 \midrule
-en & 76.88 & 77.05 & 78.04 & 416.1 & 392.1 & 464.7 \\
-zh & 72.79 & 73.95 & 74.50 & 462.3 & 482.1 & 518.1 \\
-ja & 70.85 & 70.69 & 71.07 & 470.4 & 471.6 & 477.9 \\
-id & 70.03 & 70.09 & 70.92 & 80.3 & 80.6 & 82.9 \\
-th & 68.25 & 68.53 & 68.81 & 614.7 & 632.3 & 651.3 \\
-vi & 69.64 & 69.64 & 70.03 & 79.3 & 77.4 & 80.1 \\
-tl & 84.56 & 85.00 & 85.67 & 90.2 & 92.5 & 94.1 \\
-ms & 86.22 & 86.67 & 87.33 & 77.1 & 78.0 & 82.3 \\
-my & 67.56 & 68.89 & 68.89 & 271.9 & 284.6 & 284.7 \\
+en & 76.99 & 76.94 & 78.10 & 414.8 & 396.6 & 464.7 \\
+zh & 73.17 & 74.23 & 74.67 & 469.8 & 483.0 & 518.1 \\
+ja & 70.58 & 70.80 & 71.13 & 468.6 & 470.7 & 477.9 \\
+id & 69.90 & 70.15 & 70.92 & 79.9 & 80.8 & 82.9 \\
+th & 68.20 & 68.58 & 68.92 & 622.5 & 635.6 & 651.3 \\
+vi & 69.70 & 69.64 & 70.03 & 79.2 & 77.8 & 80.1 \\
+tl & 84.67 & 85.00 & 85.67 & 89.9 & 92.7 & 94.1 \\
+ms & 86.11 & 86.67 & 87.33 & 76.4 & 77.9 & 82.3 \\
+my & 67.44 & 68.89 & 68.89 & 273.3 & 284.7 & 284.7 \\
 \bottomrule
 \end{tabular}
 \caption{Leave-one-language-out (LOLO) router, primary router (In) and 14B alone, per language.}
@@ -467,10 +468,11 @@ my & 67.56 & 68.89 & 68.89 & 271.9 & 284.6 & 284.7 \\
 
 \paragraph{RQ1 regression.} A GEE logistic regression of correctness on model size (1.7B or 14B), dataset
 and language, with size-by-dataset and size-by-language interactions, uses exchangeable correlation within
-source groups. Relative to Belebele, the size-by-dataset terms were $-0.29$ for MGSM ($p=0.059$) and $-0.07$
-for MMLU-ProX-Lite ($p=0.52$). Relative to English, the size-by-language terms were 0.68 (ja), 0.60 (id),
-0.53 (tl), 0.49 (ms) and 0.30 (th), all $p<0.001$; 0.24 (my, $p=0.055$); 0.11 (vi, $p=0.20$); and 0.02
-(zh, $p=0.80$).
+source groups. Relative to Belebele, the size-by-dataset terms were $-0.23$ for MGSM ($p=0.13$)
+and $-0.35$ for MMLU-ProX-Lite ($p=0.001$). Relative to English, the size-by-language terms
+were 0.68 (id), 0.58 (ja), 0.55 (tl) and 0.50 (ms), all $p<0.001$. The remaining terms were
+0.25 (my, $p=0.038$), 0.24 (th, $p=0.004$), 0.17 (vi, $p=0.047$) and 0.04 (zh, $p=0.61$).
+These are nominal GEE $p$-values.
 
 \paragraph{Timing repeats and resources.} Across the three timing passes on 201 items, the standard
 deviation of the pass means was 15.1, 1.0, 0.4 and 16.9\,ms for 1.7B, 4B, 8B and 14B. Table~\ref{tab:resources}
