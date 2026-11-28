@@ -1,0 +1,21 @@
+{
+  "llama_server": "D:/tools/llama.cpp/b12815/llama-server.exe",
+  "llama_cpp_build": "b12815 (2a8bf0f59), win-cuda-13.5-x64",
+  "ctx": 4096,
+  "port": 8091,
+  "seed": 2027,
+  "warmup_requests": 5,
+  "idle_baseline_s": 10,
+  "idle_max_w": 80,
+  "idle_max_vram_mb": 3500,
+  "run_order": ["qwen3-1.7b", "qwen3-14b", "qwen3-8b", "qwen3-4b"],
+  "mcq": {"max_tokens": 1, "top_logprobs": 20},
+  "math": {"max_tokens": 1024, "top_logprobs": 1},
+  "datasets": ["belebele", "mmlu_prox", "mgsm"],
+  "models": {
+    "qwen3-1.7b": {"path": "D:/models/qwen3/Qwen3-1.7B-Q4_K_M.gguf", "params_b": 1.7, "rung": 0},
+    "qwen3-4b": {"path": "D:/models/qwen3/Qwen3-4B-Q4_K_M.gguf", "params_b": 4.0, "rung": 1},
+    "qwen3-8b": {"path": "D:/models/qwen3/Qwen3-8B-Q4_K_M.gguf", "params_b": 8.2, "rung": 2},
+    "qwen3-14b": {"path": "D:/models/qwen3/Qwen3-14B-Q4_K_M.gguf", "params_b": 14.8, "rung": 3}
+  }
+}
