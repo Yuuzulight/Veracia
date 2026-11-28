@@ -20,21 +20,18 @@
 \maketitle
 
 \begin{abstract}
-We test whether a smaller language model is sufficient for a multilingual request and whether
-sufficiency can be predicted before generation. We evaluate four 4-bit Qwen3 sizes on 13,048
-items across nine languages using a single RTX 5080. Grouped cross-fitting keeps translations
-of each source item together. The predictive router achieves 73.49\% accuracy versus
-74.03\% for 14B alone. It meets the 2-point accuracy non-inferiority margin and saves
-5.7\% in measured model-call time, below the 30\% target. That specification uses MGSM
-reference-solution step counts, which a new request would not have; without them the saving is 5.0\%.
-Adding the separately measured CPU embedding time would make the router slower than 14B alone.
-A language-by-task rule achieves 73.93\% at 302.7\,ms per item, compared
-with 324.4\,ms for the learned router. Almost all of either policy's savings come from the 1{,}000
-maths items, which take 74\% of 14B model-call time. The learned predictor and a language-by-task
-baseline both reach about 0.750 pooled AUROC. The 14B-to-1.7B gap was smallest in English and larger
-in most other languages, including Japanese, so the results do not single out Southeast Asian languages.
-The 1.7B model gave no valid answer letter on 35.5\% of MMLU-ProX-Lite items, which affects the
-knowledge-task results.
+We test whether solo developers and small teams can save model-call time by routing among open
+models on an RTX 5080. Four 4-bit Qwen3 sizes answer 13{,}048 items in nine languages. Without
+reference-solution step counts, the router saves 5.0\% of model-call time and scores 73.46\%
+versus 74.03\% for 14B alone. This post hoc saving comes mostly from maths items. The original
+analysis saves 5.7\%, meets the 2-point accuracy margin and falls short of the 30\% target.
+At the selected settings, a post hoc comparison finds the language-by-task rule 0.44 percentage
+points more accurate and faster per call than the original router. The policies used different
+tuning constraints. The predictor matched the language-by-task baseline for 1.7B correctness
+(0.750 AUROC for both). Separately measured CPU embedding time offsets the call-time saving in
+an additive estimate. Southeast Asian languages have a larger model-size gap than English in
+aggregate, with variation across languages and datasets. Multiple-choice format failures limit
+the original results. A letter-restricted rerun is pending.
 \end{abstract}
 
 \noindent\fbox{\parbox{\dimexpr\columnwidth-2\fboxsep-2\fboxrule}{\small
@@ -44,22 +41,20 @@ Code, plan and logs: \url{https://github.com/Yuuzulight/Veracia}, directories \t
 \texttt{veracia/plugins/slm\_routing/}, commit \texttt{a2bdcda}. The author has no institutional affiliation. This report has not been peer reviewed.}}
 
 \section{Introduction}
-On a single GPU, sending every request to the largest model takes extra time whenever a smaller
-model would give the same correct answer. The practical question is whether a router can identify
-those requests before it runs a model. Prior work has studied this choice with cascades, learned
-routers and cost--quality comparisons \citep{chen2023frugalgpt,ding2024hybrid,ong2024routellm}.
-We measure the time of model calls on one consumer GPU.
+This study starts with a practical problem: when can a smaller local model handle a request well
+enough to spare the largest model? Reducing the work done on the GPU was the main goal. Keeping
+routing simple enough to set up and maintain was a secondary goal. We had solo developers,
+small teams and independent researchers in mind, especially those running open models on one
+machine. We used one RTX 5080 that the author could monitor directly. This kept the hardware
+constant across models and let us observe timing, memory and energy on the same machine.
 
-The answer may depend on the task and the language. \citet{hossen2026whopays} tested whether a
-small model's confidence identifies errors that a larger model can correct. The signal was useful
-for reading comprehension and topic classification, but near chance on their knowledge and reasoning
-benchmark. We test a different signal: a prediction, made before generation, that each model will answer correctly.
-
-We compare four Qwen3 sizes across nine languages, including six from Southeast Asia, and keep
-translations of each source item together during validation. We compare the learned router with
-simple language-by-task, random and confidence-cascade policies. We also examine how the gap between
-the smallest and largest models varies across tasks and report post-generation confidence as a
-secondary analysis.
+Routing is the main question. The Southeast Asian language coverage gives us a way to test
+whether decisions that look sensible on one language still work on another. Prior work studied
+model selection with cascades and learned routers \citep{chen2023frugalgpt,ding2024hybrid,ong2024routellm}.
+\citet{hossen2026whopays} asked whether a small model's confidence signals errors that a larger
+model can correct. We ask whether input features can predict, before generation, which model
+will answer correctly. We compare the predictive router with a language-by-task rule, matched
+random routing and a confidence cascade.
 
 \section{Related Work}
 \paragraph{Cascades.} FrugalGPT \citep{chen2023frugalgpt} tries models in sequence and stops when a
@@ -92,15 +87,19 @@ in between. The Holm-adjusted test covers the endpoint contrast on the four lang
 \textbf{H1c} (exploratory): on MGSM, $\Delta$ increases with the number of steps in the reference solution.
 \item[RQ2] Can input characteristics predict whether the smallest model is sufficient?
 \textbf{H2}: the predictor's AUROC exceeds 0.5 and exceeds a language$\times$task heuristic by $\ge$0.03.
+Section~\ref{sec:method} defines this heuristic as the cell-accuracy baseline.
 \textbf{H2b} (secondary, after \citealp{hossen2026whopays}): post-generation confidence predicts the smallest
 model's correctness less well on MMLU-ProX-Lite than on Belebele.
 \item[RQ3] Can predictive routing save resources at comparable quality?
-\textbf{H3}: routing is non-inferior to the 14B model (margin 2 points) and uses $\ge$30\% less GPU time.
+\textbf{H3}: routing is non-inferior to the 14B model (margin 2 points) and cuts measured
+model-call time by at least 30\%. The author set 30\% before data collection as a round target
+for a saving that would matter in practice.
 \textbf{H3b} (secondary): at equal mean model-call time, predictive routing is more accurate than random
 routing and the confidence cascade.
 \end{description}
 
 \section{Method}
+\label{sec:method}
 Figure~\ref{fig:benchmark-pipeline} shows how model outputs are used to evaluate routing policies.
 
 \begin{figure*}[t]
@@ -110,23 +109,27 @@ Figure~\ref{fig:benchmark-pipeline} shows how model outputs are used to evaluate
 recorded predictions and timings. Source grouping keeps parallel items together during validation.}
 \label{fig:benchmark-pipeline}
 \end{figure*}
-\paragraph{Policies.} For model rung $k\in\{0,1,2,3\}$ (smallest to largest) and input $x$, the predictive router
-estimates $\hat p_k(x)=P(\text{rung }k\text{ correct}\mid x)$ with logistic regression on a multilingual sentence
-embedding \citep{wang2024me5} plus language, script, task, category, length, digit-count and step-count features.
+\paragraph{Policies.} For each smaller model and input $x$, the predictive router fits a logistic regression to estimate
+$\hat p_k(x)=P(\text{model }k\text{ correct}\mid x)$. Inputs are a multilingual sentence embedding
+\citep{wang2024me5}, language, script, task, category, length, digit count and the MGSM step count.
 The approved primary specification includes step counts from the GSM8K reference solutions of MGSM items.
 A new request has no reference solution, so a deployed router could not use this feature. On 28 November 2026,
 after data collection had begun, the author approved an additional analysis without the counts. We report it
 as post hoc; the primary specification and Holm family are unchanged.
-The router selects the cheapest $k$ with $\hat p_k(x)\ge\tau$, and otherwise the largest model
-(Figure~\ref{fig:router-decision}). We compare it with:
-the smallest and the largest model alone; random routing with the same allocation shares (in expectation);
-a heuristic that picks, per (task, language) cell, the cheapest model within 2 points of the largest on training
-folds; a confidence cascade that escalates rung by rung while the model's confidence percentile is below $\tau$;
-and an oracle that picks the smallest correct model.
+The router chooses the smallest model whose estimate is at least $\tau$ and sends the request
+straight to 14B if none qualifies (Figure~\ref{fig:router-decision}). A threshold of 0.95 requires
+an estimated probability of correctness of at least 95\% for a smaller model. We compare it with:
+the smallest and the largest model alone; matched random routing, which uses the router's allocation shares
+(in expectation); a language-by-task rule that picks, per (task, language) cell, the cheapest model within
+2 points of the largest on training folds; a confidence cascade that escalates rung by rung while the model's
+confidence percentile is below $\tau$; and an oracle that picks the smallest correct model.
+For H2, the cell-accuracy baseline scores each item by the 1.7B model's training-fold accuracy in its
+(task, language) cell. It is the language$\times$task heuristic named in H2, and it does not route.
 \paragraph{Leakage control.} We use five folds grouped by source item. All translations of an item and all
 questions that share a Belebele passage stay in the same fold.
-$\tau$ is chosen separately within each outer training fold by minimizing mean inference time among settings
-with accuracy within 1 point of the largest model's. The predictive router uses inner grouped out-of-fold
+$\tau$ is chosen separately within each outer training fold by minimizing mean model-call time among settings
+with accuracy within 1 point of the largest model's. That leaves a point of slack inside the
+2-point test margin. The predictive router uses inner grouped out-of-fold
 predictions. The cascade uses confidence percentiles estimated within the outer training fold, separately
 for multiple-choice and maths tasks.
 \begin{figure}[t]
@@ -149,15 +152,25 @@ embedding time as a separate estimate.
 We report the lower bound of the paired 95\% interval for non-inferiority alongside the Holm-adjusted
 one-sided test. McNemar's test is a secondary item-level comparison and does not account for translation clusters.
 RQ1 is additionally modelled with a GEE logistic regression clustered on source group.
+A one-sided bootstrap $p$-value cannot fall below 1/10{,}001, so values at that floor are reported as
+$p<0.001$ after Holm adjustment. Intervals for time reflect sampling of source groups only and exclude
+run-to-run timing variation (Appendix~\ref{app:planned}).
 
 \section{Experimental Setup}
 \paragraph{Models.} Qwen3 1.7B, 4B, 8B and 14B \citep{qwen2025qwen3}, all in Q4\_K\_M GGUF form, with thinking
 mode disabled. The 4B--14B files are Qwen's official releases. Qwen publishes no Q4\_K\_M file for 1.7B, so we
-built one from the official BF16 weights with the same llama.cpp version.
+built one from the official BF16 weights with the same llama.cpp version. Using one family limits
+differences in tokenisation and training approach while varying model size. The 14B quantised model
+fits on the 16\,GB GPU.
 \paragraph{Data.} Belebele \citep{bandarkar2024belebele} reading comprehension (900 items $\times$ 9 languages),
 MMLU-ProX-Lite \citep{xuan2025mmluprox} knowledge and reasoning (658 $\times$ 6: en, zh, ja, id, th, vi) and
 MGSM \citep{shi2022mgsm} arithmetic word problems (250 $\times$ 4: en, zh, ja, th), giving 13{,}048 items in
-1{,}396 source groups. MGSM step counts come from the corresponding GSM8K reference solutions \citep{cobbe2021gsm8k}.
+1{,}396 source groups. We chose these benchmarks to cover reading comprehension, knowledge-based
+reasoning and mathematical problem-solving. Using parallel questions makes language comparisons more
+informative because the underlying questions are the same across the languages in each dataset.
+Task and answer format still vary together: both non-maths sets use multiple choice, and the only
+generative set is maths. MGSM step counts come from the corresponding GSM8K reference solutions
+\citep{cobbe2021gsm8k}.
 \paragraph{Inference.} llama.cpp server (build b12815), greedy decoding, fixed seed, 4{,}096-token context, one
 model resident at a time, on an RTX 5080 (16\,GB, driver 621.14), Ryzen 7 5800X, 32\,GB RAM, Windows 11. Multiple-choice
 answers use the highest-scoring valid option letter among the 20 returned first-token log-probabilities.
@@ -167,81 +180,122 @@ If none of the 20 is a valid letter, the item is scored wrong as a format failur
 \section{Results}
 \label{sec:results}
 All four models completed the 13{,}048-item benchmark. Each model also completed three timing
-passes on 201 matched items, with no prediction changes relative to its full run. Mean time on
-the equal-task timing subset was 0.398, 0.565, 0.885, 1.193\,s per item for 1.7B, 4B, 8B and 14B, respectively.
-The full-run results use the observed task mixture.
+passes on 201 matched items, with no prediction changes relative to its full run.
+Mean model-call time over the full benchmark was 116, 165, 258 and 344\,ms per item for 1.7B, 4B,
+8B and 14B. The timing subset has 67 items per task, so maths items, which are slow to generate, make up
+a third of it, compared with 7.7\% of the full benchmark. Its means were 398, 565, 885 and 1{,}193\,ms.
+All routing results use the full benchmark.
 
-\paragraph{Routing quality and cost (H3).} The predictive router scored 73.49\% compared
-with 74.03\% for 14B alone. The difference was $-0.54$ percentage points
-(95\% CI $-0.78$ to $-0.31$), meeting the 2-point non-inferiority margin
-(Holm-adjusted $p=0.0004$). Mean model-call time fell by 5.7\%
-(95\% CI 4.7 to 6.8\%), below the 30\% target. The router chose 14B for
-89.6\% of items. The joint hypothesis was therefore unsupported.
-In the post hoc analysis without MGSM reference step counts, the router scored 73.46\%
-(difference $-0.57$ points, 95\% CI $-0.81$ to $-0.35$) and saved 5.0\% of model-call time
-(95\% CI 4.2 to 6.0\%).
+\paragraph{Routing quality and cost (H3).} With reference-solution step counts removed,
+the router saves 5.0\% of model-call time (95\% CI 4.2 to 6.0\%) and scores 73.46\%,
+against 74.03\% for 14B alone (difference $-0.57$ percentage points, 95\% CI $-0.81$ to
+$-0.35$). This post hoc result uses inputs available before generation and needs independent
+validation. It does not determine H3.
+
+In the originally specified analysis the router saves 5.7\% (95\% CI 4.7 to 6.8\%) and scores
+73.49\% (Table~\ref{tab:policies}). The accuracy difference of $-0.54$ points (95\% CI $-0.78$
+to $-0.31$) meets the 2-point non-inferiority margin (Holm-adjusted $p<0.001$). The saving falls
+short of the 30\% target, so the original H3 verdict is unsupported. All five folds selected
+$\tau=0.95$ and the policy sent 89.6\% of items to 14B. The tight training criterion limits the
+scope for savings, and the predictor offers little pooled discrimination beyond knowing the
+language and task (H2).
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Policy & Acc. (\%) & Time (ms) \\
+\midrule
+14B alone & 74.03 & 343.9 \\
+Predictive router & 73.49 & 324.4 \\
+Language-by-task rule & 73.93 & 302.7 \\
+Confidence cascade (fallback) & 74.03 & 883.8 \\
+Matched random routing & 72.95 & 331.3 \\
+\bottomrule
+\end{tabular}
+\caption{Accuracy and mean model-call time per item in offline replay. Matched random routing
+uses the predictive router's allocation shares in expectation. The cascade value is its
+fallback, which runs all four models.}
+\label{tab:policies}
+\end{table}
 
 \paragraph{Where the savings come from.} MGSM has 1{,}000 of the 13{,}048 items but accounts for
 73.7\% of 14B model-call time, because maths answers are generated while a multiple-choice answer
-needs one token. MGSM supplied 89\% of the router's saving and all of the language-by-task rule's
-saving. The rule sends some MGSM cells to 8B and scores 88.1\% on MGSM, against 89.5\% for 14B.
+needs one token. MGSM supplied 87.5\% of the saving without reference steps, 89\% of the original router's
+saving and all of the language-by-task rule's saving. The rule sends some MGSM cells to 8B and scores 88.1\% on MGSM, against 89.5\% for 14B.
 On MMLU-ProX-Lite the router saved almost no time (0.2\% of its saving). The time comparisons
 therefore mainly reflect routing on maths items in four languages (en, zh, ja, th).
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{../results/processed/figures/pareto.pdf}
-\caption{Accuracy versus mean batch-one model-call time in offline replay. The dots mark
-the selected predictive and confidence-cascade operating points and the task-by-language
-heuristic at its fixed margin. The oracle is a hindsight reference.}
+\caption{Accuracy versus mean batch-one model-call time in offline replay as each policy's
+setting varies: the router's threshold, the rule's margin and the cascade's threshold. Dots mark
+the selected operating points; the cascade's dot is its all-model fallback. Grey squares are
+single models. The oracle is a hindsight reference.}
 \label{fig:pareto}
 \end{figure}
 
-The predictive router exceeded allocation-matched random routing by 0.54 points
-(95\% CI $0.31$ to $0.78$). No confidence threshold kept training-fold accuracy within
+\paragraph{Comparison policies (H3b).} The predictive router exceeded matched random routing by
+0.54 points (95\% CI $0.31$ to $0.78$). No confidence threshold kept training-fold accuracy within
 1 point of 14B, so in every fold the cascade fell back to running all four models and keeping
-the 14B answer. Its selected point in Table~\ref{tab:policies} (74.03\% at 0.884\,s) is that
-fallback, not a working escalation policy. At the closest tested cascade threshold in mean time
-(0.32473\,s versus 0.32435\,s), the predictive router scored 18.18
-points higher. The task-by-language rule had higher pooled accuracy and lower
-mean time than the predictive router.
+the 14B answer. Its value in Table~\ref{tab:policies} (74.03\% at 883.8\,ms) is that
+fallback, not a working escalation policy. At the cascade threshold whose mean time was closest to
+the router's (324.7 versus 324.4\,ms, chosen post hoc on the test results), the predictive router
+scored 18.2 points higher (95\% CI 17.1 to 19.2).
+
+The language-by-task rule was more accurate and had lower mean model-call time at the
+selected settings. In a post hoc paired comparison on the same held-out items (10{,}000
+source-group bootstrap resamples), rule minus original predictive router was $+0.44$
+percentage points (95\% CI $+0.19$ to $+0.69$) and
+$-21.6$\,ms per item (95\% CI $-28.2$ to $-15.3$).
+These operating points were tuned differently: the rule allows a 2-point loss per training cell,
+and threshold selection for the router allows a 1-point loss overall. The rule's curve lies
+above the router's over most of the shared time range (Figure~\ref{fig:pareto}). These results
+describe this configuration. A comparison under identical tuning constraints would test
+whether the advantage persists.
+
+The hindsight oracle achieved 82.9\% accuracy at 57.7\% less model-call time than 14B alone
+(74.0\%). This shows that the models solve different items. The oracle already knows each
+answer's correctness and serves as a reference for the room both implemented policies leave.
 
 \paragraph{Routing overhead.} The router saved 19.6\,ms per item in model calls.
 The separately measured CPU embedding pass averaged 27.6\,ms per item at batch size 32.
 Per-item time at batch size 1 is usually higher, so this is likely an underestimate.
 The approved plan added embedding time to the router's cost. Doing so gives an estimate of
-352.0\,ms for the learned router versus 343.9\,ms for 14B alone, so the router would be slower.
+352.0\,ms for the predictive router versus 343.9\,ms for 14B alone, so the router would be slower.
 The estimate assumes sequential execution and excludes
 other routing and serving overhead. Actual end-to-end latency was not measured.
 A features-only router needs no embedding (Appendix~\ref{app:planned}).
 
-Figure~\ref{fig:policy-comparison} compares the selected policies on common, zero-based scales.
-
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/policy-comparison.pdf}
-\caption{Pooled accuracy and measured model-call time in offline replay. The confidence cascade
-uses its validation-selected operating point, and matched random routing matches allocation shares
-in expectation.}
+\caption{Each policy minus 14B alone in pooled accuracy and mean model-call time, with 95\% bootstrap
+intervals over source groups. The dashed line marks the 2-point non-inferiority margin. The
+confidence cascade is omitted: its selected value is the 14B answer at +539.9\,ms (Table~\ref{tab:policies}).}
 \label{fig:policy-comparison}
 \end{figure}
 
 \paragraph{Gaps by task and language (H1a and H1b).} For the four languages shared across
 tasks, the 14B--1.7B gap was 30.3, 32.4, 24.0 points on Belebele, MMLU-ProX-Lite and MGSM,
-respectively. The maths gap was smaller than the reading gap, so H1a was unsupported
-(Holm-adjusted $p=1.0$). Across the prespecified cells, the mean gap for Southeast Asian
+respectively. The maths gap was smaller than the reading gap, the reverse of the predicted order
+(MGSM minus Belebele $-6.3$ points, 95\% CI $-10.7$ to $-1.9$; Holm-adjusted $p=1.0$), so H1a was
+unsupported. Across the prespecified cells, the mean gap for Southeast Asian
 languages exceeded the English gap by 9.82 points (95\% CI $7.11$ to $12.51$,
-Holm-adjusted $p=0.0004$), supporting H1b. The estimate weights the three dataset contrasts equally:
+Holm-adjusted $p<0.001$), supporting H1b. The estimate weights the three dataset contrasts equally:
 16.87 points on Belebele, 0.20 on MMLU-ProX-Lite,
 and 12.40 on MGSM, where Thai is the only Southeast Asian language.
 Table~\ref{tab:language-gap} shows all measured cells.
 
-H1b compares Southeast Asian languages with English only, and the result reflects a small English
-gap more than a Southeast Asian effect. English had the smallest gap on Belebele and MGSM. Japanese,
+H1b compares Southeast Asian languages with English in aggregate. The result varies by
+dataset and does not establish a uniform regional pattern. English had the smallest gap on Belebele and MGSM. Japanese,
 which is not Southeast Asian, had the largest gap on MMLU-ProX-Lite and MGSM. In the GEE model
 (Appendix~\ref{app:planned}), the size-by-language interaction relative to English was largest for
 Japanese (0.68 log-odds) and was not distinguishable from zero for Vietnamese (0.11, $p=0.20$),
-Burmese (0.24, $p=0.055$) or Chinese (0.02, $p=0.80$). The H1c step-count correlation on MGSM was
+Burmese (0.24, $p=0.055$) or Chinese (0.02, $p=0.80$). These are log-odds contrasts. The raw
+Burmese gap was 41.3 points, with 1.7B near chance. The H1c step-count correlation on MGSM was
 $\rho=0.20$ (1{,}000 items in 250 source groups; the item-level $p$-value ignores this clustering).
 
 \paragraph{Format failures.} The 1.7B model returned no valid option letter for 35.5\% of
@@ -251,6 +305,17 @@ On Belebele only 1.7B failed, on 1.0\% of items. These failures explain why 8B s
 MMLU-ProX-Lite, and they enlarge the MMLU-ProX-Lite gaps. Crediting unanswered items at chance
 (one over the number of options; post hoc) lowers the English MMLU-ProX-Lite gap from 30.9 to 26.5
 points and the Japanese gap from 36.6 to 31.3. H1b becomes 10.50 points (95\% CI 7.79 to 13.17).
+Chance credit is a sensitivity check and does not recover the models' forced choices.
+
+\paragraph{Scoring amendment.} The author chose letter-restricted scoring for the amended primary
+analysis because the original failures mix answer-format compliance with knowledge and reasoning.
+The planned rerun evaluates all four models with the same valid answer choices, restricting
+multiple-choice scoring to those letters. The original predictions and analysis are retained.
+The dated amendment is to be recorded before the rerun starts. Only multiple-choice
+scoring changes. Hypotheses, margins, grouped folds and seed stay fixed. The rerun will use the
+same memory guard. This draft reports the original decisions (H1a unsupported, H1b supported,
+H2 unsupported and H3 unsupported). Amended decisions are pending and will be reported next to
+the originals, with any changes identified explicitly.
 
 \begin{table*}[t]
 \centering
@@ -275,11 +340,13 @@ Dashes indicate that the language was absent from the evaluated dataset subset.}
 \label{tab:language-gap}
 \end{table*}
 
-\paragraph{Predicting small-model sufficiency (H2).} Pooled out-of-fold AUROC was
-0.7500 for the learned predictor and 0.7503 for the language-by-task
-baseline. Their difference was -0.0003 (95\% CI $-0.0090$ to $0.0085$), short of the
+\paragraph{Predicting small-model sufficiency (H2).} Pooled out-of-fold AUROC for 1.7B correctness was
+0.7500 for the router's predictor and 0.7503 for the cell-accuracy baseline.
+Their difference was $-0.0003$ (95\% CI $-0.0090$ to $0.0085$), short of the
 0.03 uplift target (Holm-adjusted $p=1.0$). Without MGSM reference step counts, AUROC
-was 0.748.
+was 0.748. Pooled AUROC mostly reflects differences between cells. Within single languages, the
+predictor's AUROC was 0.69 to 0.79 for the six languages that appear in several datasets, but 0.56
+for Tagalog and Malay and 0.51 for Burmese, which appear only in Belebele.
 
 \paragraph{Post-generation confidence (H2b).} Over all items, confidence predicted 1.7B correctness with AUROC
 0.688 on Belebele, 0.750 on MMLU-ProX-Lite,
@@ -301,60 +368,46 @@ exposure to MMLU- or GSM8K-derived items could affect measured accuracy.
 
 The multiple-choice protocol scores an item wrong when no valid letter is among the top 20 first-token
 log-probabilities. This caused frequent failures for 1.7B and 8B on MMLU-ProX-Lite, so their accuracies there
-mix knowledge with format compliance. Scoring restricted to the option letters, as in \citet{hossen2026whopays},
-would avoid this but requires rerunning the models. The router also uses benchmark
+mix knowledge with format compliance. The planned rerun uses letter-restricted scoring, as in \citet{hossen2026whopays}, to address
+this format issue. The router also uses benchmark
 metadata such as task, language and category, which a service would need to supply or infer. Offline replay
 does not capture concurrent requests, batching or the cost of switching models when they cannot all stay
 resident.
 
 Host-memory limits interrupted three runs, which were resumed: 14B after 2{,}627 rows, 8B after 715 and
 4B after 6{,}230. The first 14B session ran without the memory monitor and saved no session metadata, so its
-idle baseline is unavailable. Its calls were slower than the resumed session's (MGSM 3.55 versus 3.25\,s,
-MMLU-ProX-Lite 0.094 versus 0.082\,s, Belebele 0.110 versus 0.103\,s), and the first 8B session was slower on
-MGSM (2.73 versus 2.54\,s). Excluding the 2{,}627 items timed in the first 14B session gives a router saving of
+idle baseline is unavailable. Its calls were slower than the resumed session's (MGSM 3{,}551 versus
+3{,}245\,ms, MMLU-ProX-Lite 94 versus 82\,ms, Belebele 110 versus 103\,ms), and the first 8B session was
+slower on MGSM (2{,}731 versus 2{,}537\,ms). Excluding the 2{,}627 items timed in the first 14B session gives a router saving of
 5.5\% (95\% CI 4.4 to 6.6\%) instead of 5.7\%. The runner code changed between sessions, and each session's
 metadata records its code hash. The execution log records that the inference command, prompts, seed, context
 and item order stayed fixed, and the three timing passes reproduced every full-run prediction.
 
 \section{Conclusion}
-The simple language-by-task rule was faster and more accurate than the learned router on this
-benchmark, and nearly all of either policy's time savings came from maths items in four languages.
-The learned router met the accuracy margin against 14B, but its model-call savings
-were smaller than the separately measured embedding overhead. A features-only router avoids that
-overhead and saved 16.8\%, but it was less accurate than the rule and still used reference step counts.
-Routers trained without the test language lost at most 1.3 points against in-language training.
-The next test is whether a router can beat the simple rule on other model families when timed in a
-live serving setup, with multiple-choice scoring that cannot produce format failures.
+If you run open models locally, start by benchmarking them on the languages and tasks you
+actually serve. A lookup rule can then pick the smallest model that has cleared your accuracy
+target and fall back to the largest where the evidence is thin. The rule needs labelled examples
+for every language and task cell where it makes that choice.
+
+In this study most of the time saving came from maths items with long generated answers.
+Routing saved little on the one-token multiple-choice calls, where even modest routing
+overhead can absorb the gain. The next tests are a letter-restricted evaluation of the original
+multiple-choice tasks, a rule-versus-router comparison under common tuning constraints and a
+live serving benchmark that measures the complete cost of routing.
 
 \section*{AI Assistance}
-The author set the research direction, approved the study design and is responsible for the claims.
-AI coding assistants supported literature search, implementation, monitoring, analysis and drafting.
-The repository records each assistant's contributions in \texttt{research/AI\_ASSISTANCE.md}.
+I set the research question, scope and constraints. Claude did the initial literature search and drafted
+the design, hypotheses and statistical plan, which I critiqued and approved. I approved every deviation and
+ran the hardware. Claude wrote the code, and I reviewed all of it. Antigravity and Codex monitored the runs;
+Codex also audited and resumed the interrupted runs, ran the analyses, and drafted the results and abstract.
+I independently recomputed the results and checked every citation. Claude reviewed the paper and helped
+revise it twice. I then rewrote the abstract, motivation, results framing and conclusion, and added the
+rule-versus-router comparison. I am responsible for all claims in this paper. The repository records each
+assistant's contributions in \texttt{research/AI\_ASSISTANCE.md}.
+
+\bibliography{refs}
 
 \appendix
-\section{Selected Policy Values}
-Table~\ref{tab:policies} gives the values plotted in Figure~\ref{fig:policy-comparison}.
-
-\begin{table}[!ht]
-\centering
-\small
-\begin{tabular}{@{}lrr@{}}
-\toprule
-Policy & Acc. (\%) & Time (s) \\
-\midrule
-14B only & 74.03 & 0.344 \\
-Predictive router & 73.49 & 0.324 \\
-Language/task rule & 73.93 & 0.303 \\
-Confidence cascade & 74.03 & 0.884 \\
-Allocation-matched random & 72.95 & 0.331 \\
-\bottomrule
-\end{tabular}
-\caption{Observed accuracy and mean model-call time per item. The random policy matches
-the predictive router's allocation shares in expectation. The cascade value is its fallback,
-which runs all four models.}
-\label{tab:policies}
-\end{table}
-
 \section{Other Planned Analyses}
 \label{app:planned}
 The approved plan listed the analyses below. They use the primary folds and threshold rule. Values are
@@ -447,7 +500,5 @@ Model & (MiB) & Belebele & MMLU-ProX & MGSM \\
 \paragraph{Not carried out.} The plan also listed a manual review of about 50 confident-but-wrong router
 decisions, an exploratory contamination check, an illustrative electricity-cost conversion and an optional
 Gemma~3 ablation. None of these was carried out.
-
-\bibliography{refs}
 
 \end{document}

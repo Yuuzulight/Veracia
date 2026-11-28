@@ -1,0 +1,26 @@
+{
+  "H1a": {
+    "p": 0.9927007299270073,
+    "p_holm": 1.0,
+    "reject_h0": false,
+    "supported": false
+  },
+  "H1b": {
+    "p": 9.999000099990002e-05,
+    "p_holm": 0.00039996000399960006,
+    "reject_h0": true,
+    "supported": true
+  },
+  "H2": {
+    "p": 1.0,
+    "p_holm": 1.0,
+    "reject_h0": false,
+    "supported": false
+  },
+  "H3": {
+    "p": 9.999000099990002e-05,
+    "p_holm": 0.00039996000399960006,
+    "reject_h0": true,
+    "supported": false
+  }
+}
