@@ -1,22 +1,15 @@
-\documentclass[11pt]{article}
-\usepackage[final]{acl}
-\usepackage{times}
-\usepackage{latexsym}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{microtype}
-\usepackage{inconsolata}
-\usepackage{graphicx}
-\usepackage{booktabs}
-\usepackage{amsmath}
-
-\title{When Is a Small Model Enough? Predicting Small-Model Sufficiency\\for Multilingual Routing on a Single Consumer GPU}
-
+\documentclass[10pt,a4paper]{article}
+\usepackage{natbib}
+\usepackage{mashiron-paper}
+\usepackage{amssymb,latexsym}
+\setcounter{secnumdepth}{2}
+\titleformat{\section}{\LARGE\sffamily\bfseries\color{MLInk}}{\thesection}{.6em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{MLAccent}}{\thesubsection}{.6em}{}
 \author{Mashiron Labs}
-\hypersetup{pdfauthor={Mashiron Labs}}
-
+\bibliographystyle{acl_natbib}
 \begin{document}
-\maketitle
+\MLMakeTitle{ML-TR-2026-02}{2026-12-20}{When Is a Small Model Enough? Predicting Small-Model Sufficiency for Multilingual Routing on a Single Consumer GPU}{Multilingual Model Routing}{Multilingual Model Routing}{Multilingual Model Routing}
+
 
 \begin{abstract}
 We test whether solo developers and small teams can save model-call time by routing among open
@@ -231,7 +224,7 @@ therefore mainly reflect routing on maths items in four languages (en, zh, ja, t
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{../results/amended/figures/pareto.pdf}
+\includegraphics[width=\columnwidth]{figures/pareto.pdf}
 \caption{Accuracy versus mean batch-one model-call time in offline replay as each policy's
 setting varies: the router's threshold, the rule's margin and the cascade's threshold. Dots mark
 the selected operating points; the cascade's dot is its all-model fallback. Grey squares are
@@ -340,7 +333,7 @@ Dashes indicate that the language was absent from the evaluated dataset subset.}
 \label{tab:language-gap}
 \end{table*}
 
-\paragraph{Predicting small-model sufficiency (H2).} Pooled out-of-fold AUROC for 1.7B correctness
+\widowpenalty=10000\paragraph{Predicting small-model sufficiency (H2).} Pooled out-of-fold AUROC for 1.7B correctness
 was 0.7274 for the router's predictor and 0.7317 for the cell-accuracy baseline. Their difference
 was $-0.0043$ (95\% CI $-0.0130$ to $0.0047$), short of the 0.03 uplift target (Holm-adjusted
 $p=1.0$). Without MGSM reference step counts, AUROC was 0.725. Within the six languages that
