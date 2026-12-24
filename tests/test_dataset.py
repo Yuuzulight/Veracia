@@ -73,3 +73,34 @@ def test_raises_on_malformed_json(tmp_path):
     message = str(exc_info.value)
     assert "line 2" in message or ":2:" in message
     assert "invalid JSON" in message
+
+
+def test_line_limit_before_stripping_or_parsing(tmp_path):
+    path = _write(tmp_path, "cases.jsonl", ["{}", "{}"])
+    assert load_dataset(path, [], max_line_chars=2) == [{}, {}]
+    path = _write(tmp_path, "cases.jsonl", ["{}", " " * 1000])
+    with pytest.raises(DatasetError, match="cases.jsonl:2: line exceeds 2 characters"):
+        load_dataset(path, [], max_line_chars=2)
+
+
+def test_record_limit_skips_blanks_and_precedes_parsing(tmp_path):
+    path = _write(tmp_path, "cases.jsonl", ["{}", " ", "{}"])
+    assert load_dataset(path, [], max_records=2) == [{}, {}]
+    path = _write(tmp_path, "cases.jsonl", ["{}", " ", "{}", "bad"])
+    with pytest.raises(DatasetError, match=":4: dataset exceeds 2 records"):
+        load_dataset(path, [], max_records=2)
+
+
+def test_total_character_limit(tmp_path):
+    path = _write(tmp_path, "cases.jsonl", ["{}", "{}"])
+    assert load_dataset(path, [], max_total_chars=4) == [{}, {}]
+    with pytest.raises(DatasetError, match=":2: dataset exceeds 3 characters"):
+        load_dataset(path, [], max_total_chars=3)
+
+
+def test_rejects_non_object_and_invalid_limit(tmp_path):
+    path = _write(tmp_path, "cases.jsonl", ["null"])
+    with pytest.raises(DatasetError, match=":1: expected a JSON object"):
+        load_dataset(path, [])
+    with pytest.raises(ValueError, match="max_line_chars"):
+        load_dataset(path, [], max_line_chars=-2)
