@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" width="760" height="190" role="img" aria-labelledby="title">
+  <title id="title">Veracia evaluation pipeline and routing research</title>
+  <style>
+    text { font: 13px 'DejaVu Sans Mono', monospace; fill: #44566b }
+    .label { font-size: 11px; letter-spacing: 1.4px; fill: #096759; font-weight: bold }
+    .heading { font-size: 15px; fill: #172738; font-weight: bold }
+  </style>
+  <rect width="760" height="190" rx="12" fill="#f4f7fa"/>
+  <g fill="#ffffff" stroke="#c4d0dd">
+    <rect x="16.5" y="16.5" width="223" height="102" rx="7"/>
+    <rect x="268.5" y="16.5" width="223" height="102" rx="7"/>
+    <rect x="520.5" y="16.5" width="223" height="102" rx="7"/>
+  </g>
+  <g fill="none" stroke="#096759" stroke-width="1.5">
+    <path id="arrow" d="M245 67.5h17m-5-5 5 5-5 5"/>
+    <path d="M497 67.5h17m-5-5 5 5-5 5"/>
+  </g>
+  <g transform="translate(32 0)">
+    <text class="label" y="38">01 / INPUT</text>
+    <text class="heading" y="63">Bounded JSONL</text>
+    <text y="85">Required fields</text>
+    <text y="103">Record and size limits</text>
+  </g>
+  <g transform="translate(284 0)">
+    <text class="label" y="38">02 / RUNNER</text>
+    <text class="heading" y="63">Adapter + plugin</text>
+    <text y="85">predict_fn(input)</text>
+    <text y="103">plugin.score()</text>
+  </g>
+  <g transform="translate(536 0)">
+    <text class="label" y="38">03 / REPORT</text>
+    <text class="heading" y="63">Scoring summary</text>
+    <text y="85">Per-case results</text>
+    <text y="103">Markdown report</text>
+  </g>
+  <path stroke="#c4d0dd" d="M16 132.5h728"/>
+  <path stroke="#096759" stroke-width="3" d="M18 146v29"/>
+  <text class="label" x="32" y="155">RESEARCH / RESOURCE-EFFICIENT LLM ROUTING</text>
+  <text x="32" y="175">Predictive routing vs. confidence escalation</text>
+  <text x="728" y="155" text-anchor="end" class="label">VERIFICATION</text>
+  <text x="728" y="175" text-anchor="end">Data, scores and analysis</text>
+</svg>
