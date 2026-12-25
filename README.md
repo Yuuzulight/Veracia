@@ -2,6 +2,14 @@
 
 A small evaluation harness for retrieval-augmented generation, text classification and multilingual model routing.
 
+**[Architecture](#how-its-put-together)** · [Evaluation plugins](#evaluation-plugins) · [Example reports](docs/examples) · [Routing study](https://mashironlabs.com/research/when-is-a-small-model-enough/) · [Status](#status)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/veracia-architecture-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/veracia-architecture-light.svg">
+  <img src="docs/assets/veracia-architecture-light.svg" width="760" alt="Veracia loads bounded JSONL datasets, runs a prediction adapter and metric plugin, and reports scores in Markdown. The routing study independently checks data, scores and analysis.">
+</picture>
+
 [Hecate](https://github.com/Yuuzulight/Hecate) runs RAG over a document set and has to answer "is this response grounded in what we retrieved." [Veritarach](https://github.com/Yuuzulight/Veritarach) is a fine-tuned classifier that has to answer "is this text AI-generated." Different problems, different metrics, but both projects eventually need the same three things: run a labeled test set through a prediction function, score each case, and produce a report that says more than a single number.
 
 Veracia is that shared piece. One runner, one report format, and a metric plugin per project. It doesn't train models and it doesn't host anything — you point it at a prediction function and a dataset, and it tells you what happened.
